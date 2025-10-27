@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Compass } from 'lucide-react';
+import { Compass, Target, Map, Sparkles, TrendingUp, Rocket } from 'lucide-react';
 
 interface PhilosophySectionProps {
   translations: any;
@@ -10,6 +10,14 @@ interface PhilosophySectionProps {
 export const PhilosophySection = ({ translations }: PhilosophySectionProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const floatingIcons = [
+    { Icon: Target, delay: 0, duration: 8, x: '10%', y: '20%' },
+    { Icon: Map, delay: 1, duration: 10, x: '80%', y: '15%' },
+    { Icon: Sparkles, delay: 0.5, duration: 9, x: '15%', y: '70%' },
+    { Icon: TrendingUp, delay: 1.5, duration: 7, x: '85%', y: '65%' },
+    { Icon: Rocket, delay: 0.8, duration: 11, x: '60%', y: '80%' },
+  ];
 
   return (
     <section id="philosophy" ref={ref} className="relative py-32 bg-gradient-to-br from-gray-900 to-gray-800 overflow-hidden">
@@ -38,6 +46,29 @@ export const PhilosophySection = ({ translations }: PhilosophySectionProps) => {
           }}
           className="absolute bottom-0 right-1/4 w-96 h-96 bg-gradient-to-tl from-[#00C8FF]/20 to-transparent rounded-full blur-2xl"
         />
+
+        {floatingIcons.map(({ Icon, delay, duration, x, y }, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: [0.2, 0.4, 0.2],
+              y: [0, -30, 0],
+              x: [0, 15, 0],
+              rotate: [0, 10, -10, 0],
+            }}
+            transition={{
+              duration,
+              repeat: Infinity,
+              delay,
+              ease: "easeInOut"
+            }}
+            className="absolute hidden md:block"
+            style={{ left: x, top: y }}
+          >
+            <Icon size={36} className="text-[#00C8FF]/30" />
+          </motion.div>
+        ))}
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
