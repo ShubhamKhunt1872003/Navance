@@ -112,8 +112,30 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6 }}
-                className="flex items-center justify-center"
+                className="relative flex items-center justify-center"
               >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 0.3, scale: 2 }}
+                  transition={{ duration: 1 }}
+                  className="absolute w-96 h-96 bg-gradient-to-br from-[#334EA6]/30 to-[#00C8FF]/30 rounded-full blur-3xl"
+                />
+                <motion.div
+                  animate={{
+                    rotate: [0, 360],
+                  }}
+                  transition={{
+                    duration: 8,
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                  className="absolute w-80 h-80"
+                >
+                  <div className="absolute top-0 left-1/2 w-3 h-3 bg-[#334EA6] rounded-full -translate-x-1/2" />
+                  <div className="absolute bottom-0 left-1/2 w-3 h-3 bg-[#00C8FF] rounded-full -translate-x-1/2" />
+                  <div className="absolute left-0 top-1/2 w-3 h-3 bg-[#334EA6] rounded-full -translate-y-1/2" />
+                  <div className="absolute right-0 top-1/2 w-3 h-3 bg-[#00C8FF] rounded-full -translate-y-1/2" />
+                </motion.div>
                 <motion.div
                   animate={{
                     scale: [1, 1.05, 1],
@@ -123,7 +145,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="text-7xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent"
+                  className="relative z-10 text-7xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent"
                 >
                   NAVANCE
                 </motion.div>
