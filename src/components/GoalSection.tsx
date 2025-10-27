@@ -16,22 +16,22 @@ export const GoalSection = ({ translations }: GoalSectionProps) => {
       Icon: Gem,
       label: 'Dharma',
       subtitle: 'Righteous Purpose',
-      description: 'Like the eternal principles that guide heroes, we believe technology must serve a higher purpose — creating tools that uplift and empower.',
-      color: 'from-amber-500 to-orange-500'
+      description: 'Technology guided by purpose, creating tools that truly serve and empower.',
+      color: 'from-[#334EA6] to-[#00C8FF]'
     },
     {
       Icon: Scale,
       label: 'Karma',
       subtitle: 'Action with Intention',
-      description: 'Every line of code, every feature we build is an action with consequence. We craft with care, knowing our work shapes futures.',
-      color: 'from-blue-500 to-cyan-500'
+      description: 'Every line of code crafted with care, shaping meaningful futures.',
+      color: 'from-[#334EA6] to-[#00C8FF]'
     },
     {
       Icon: BookHeart,
       label: 'Vidya',
       subtitle: 'Knowledge & Wisdom',
-      description: 'In ancient wisdom, knowledge was sacred. We honor this by making learning accessible, meaningful, and transformative for all.',
-      color: 'from-rose-500 to-pink-500'
+      description: 'Making learning accessible, transformative, and meaningful for everyone.',
+      color: 'from-[#334EA6] to-[#00C8FF]'
     }
   ];
 
@@ -86,109 +86,37 @@ export const GoalSection = ({ translations }: GoalSectionProps) => {
           {values.map((value, index) => (
             <motion.div
               key={value.label}
-              initial={{ opacity: 0, y: 50, rotateY: -30 }}
-              animate={isInView ? { opacity: 1, y: 0, rotateY: 0 } : {}}
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{
-                duration: 0.8,
-                delay: index * 0.2,
-                type: "spring",
-                stiffness: 100
+                duration: 0.6,
+                delay: index * 0.15,
+                ease: "easeOut"
               }}
               whileHover={{
-                y: -15,
-                scale: 1.05,
-                rotateY: 5,
+                y: -8,
                 transition: { duration: 0.3 }
               }}
-              className="relative group perspective-1000"
+              className="relative group"
             >
-              <motion.div
-                className="absolute inset-0 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{
-                  background: `linear-gradient(135deg, ${value.color.includes('amber') ? 'rgba(251, 146, 60, 0.4)' : value.color.includes('blue') ? 'rgba(59, 130, 246, 0.4)' : 'rgba(244, 63, 94, 0.4)'}, transparent)`
-                }}
-              />
+              <div className="relative h-full p-8 rounded-3xl border border-gray-200 group-hover:border-[#334EA6]/30 transition-all duration-300 bg-white shadow-md group-hover:shadow-xl overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#334EA6]/5 to-[#00C8FF]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-              <div className="relative h-full p-8 rounded-3xl border-2 border-gray-100 group-hover:border-transparent transition-all duration-500 bg-gradient-to-br from-white via-gray-50/50 to-white shadow-lg group-hover:shadow-2xl overflow-hidden">
-                <motion.div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{
-                    background: `linear-gradient(135deg, ${value.color.includes('amber') ? 'rgba(251, 191, 36, 0.05)' : value.color.includes('blue') ? 'rgba(59, 130, 246, 0.05)' : 'rgba(244, 63, 94, 0.05)'}, transparent)`
-                  }}
-                />
-
-                <div className="absolute top-0 right-0 w-32 h-32 opacity-5">
-                  <motion.div
-                    animate={{
-                      rotate: [0, 360],
-                      scale: [1, 1.2, 1]
-                    }}
-                    transition={{
-                      duration: 20,
-                      repeat: Infinity,
-                      ease: "linear"
-                    }}
-                  >
-                    <value.Icon size={128} />
-                  </motion.div>
+                <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${value.color} mb-6 shadow-lg relative z-10`}>
+                  <value.Icon size={32} className="text-white" />
                 </div>
 
-                <motion.div
-                  whileHover={{
-                    scale: [1, 1.2, 1.1],
-                    rotate: [0, -10, 10, -5, 0]
-                  }}
-                  transition={{ duration: 0.6 }}
-                  className={`inline-flex p-5 rounded-2xl bg-gradient-to-br ${value.color} mb-6 shadow-xl relative z-10`}
-                >
-                  <motion.div
-                    animate={{
-                      y: [0, -5, 0],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: index * 0.3
-                    }}
-                  >
-                    <value.Icon size={36} className="text-white" />
-                  </motion.div>
-                </motion.div>
-
-                <motion.h3
-                  className="text-2xl font-bold text-gray-900 mb-2"
-                  whileHover={{ x: 5 }}
-                  transition={{ duration: 0.2 }}
-                >
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">
                   {value.label}
-                </motion.h3>
+                </h3>
 
-                <motion.p
-                  className={`text-sm font-semibold mb-4 bg-gradient-to-r ${value.color} bg-clip-text text-transparent`}
-                  whileHover={{ x: 5 }}
-                  transition={{ duration: 0.2, delay: 0.05 }}
-                >
+                <p className={`text-sm font-semibold mb-4 bg-gradient-to-r ${value.color} bg-clip-text text-transparent`}>
                   {value.subtitle}
-                </motion.p>
+                </p>
 
-                <motion.p
-                  className="text-gray-600 leading-relaxed"
-                  whileHover={{ x: 5 }}
-                  transition={{ duration: 0.2, delay: 0.1 }}
-                >
+                <p className="text-gray-600 leading-relaxed text-sm">
                   {value.description}
-                </motion.p>
-
-                <motion.div
-                  className="absolute bottom-0 left-0 h-1 bg-gradient-to-r"
-                  style={{
-                    background: `linear-gradient(to right, ${value.color.includes('amber') ? '#f59e0b, #fb923c' : value.color.includes('blue') ? '#3b82f6, #06b6d4' : '#f43f5e, #ec4899'})`
-                  }}
-                  initial={{ width: 0 }}
-                  whileHover={{ width: '100%' }}
-                  transition={{ duration: 0.5 }}
-                />
+                </p>
               </div>
             </motion.div>
           ))}
