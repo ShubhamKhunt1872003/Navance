@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { BookOpen, GraduationCap, Laptop, Lightbulb, Users, Globe } from 'lucide-react';
 
 interface HeroSectionProps {
   translations: any;
@@ -10,8 +11,17 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
     element?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const floatingIcons = [
+    { Icon: BookOpen, delay: 0, duration: 8, x: '10%', y: '20%' },
+    { Icon: GraduationCap, delay: 1, duration: 10, x: '80%', y: '15%' },
+    { Icon: Laptop, delay: 0.5, duration: 9, x: '15%', y: '70%' },
+    { Icon: Lightbulb, delay: 1.5, duration: 7, x: '85%', y: '65%' },
+    { Icon: Users, delay: 0.8, duration: 11, x: '50%', y: '10%' },
+    { Icon: Globe, delay: 1.2, duration: 8.5, x: '60%', y: '80%' },
+  ];
+
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 via-blue-50/30 to-cyan-50/30">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 via-blue-50/30 to-cyan-50/30 pt-32 pb-20 px-6">
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           animate={{
@@ -38,47 +48,36 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
           className="absolute bottom-1/4 -right-20 w-96 h-96 bg-gradient-to-tl from-[#00C8FF]/15 to-[#334EA6]/10 rounded-full blur-3xl"
         />
 
-        <motion.div
-          animate={{
-            y: [0, -50, 0],
-            x: [0, 30, 0],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="absolute top-1/3 right-1/4 w-20 h-20 border-2 border-[#334EA6]/20 rounded-lg"
-        />
-        <motion.div
-          animate={{
-            y: [0, 40, 0],
-            x: [0, -20, 0],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="absolute bottom-1/3 left-1/4 w-16 h-16 border-2 border-[#00C8FF]/20 rounded-full"
-        />
+        {floatingIcons.map(({ Icon, delay, duration, x, y }, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: [0.2, 0.4, 0.2],
+              y: [0, -30, 0],
+              x: [0, 15, 0],
+              rotate: [0, 10, -10, 0],
+            }}
+            transition={{
+              duration,
+              repeat: Infinity,
+              delay,
+              ease: "easeInOut"
+            }}
+            className="absolute"
+            style={{ left: x, top: y }}
+          >
+            <Icon size={40} className="text-[#334EA6]/30" />
+          </motion.div>
+        ))}
       </div>
 
-      <div className="relative z-10 text-center px-6 max-w-5xl">
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-8"
-        >
-          Navance
-        </motion.h1>
-
+      <div className="relative z-10 text-center max-w-5xl">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-3xl md:text-4xl font-bold text-gray-900 mb-6"
+          className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
         >
           {translations.hero.headline}
         </motion.h2>
@@ -87,9 +86,9 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-lg text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed"
+          className="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed"
         >
-          {translations.hero.subtext}
+          Blending deep-rooted values with visionary technology to create meaningful digital experiences that connect people, knowledge, and opportunity.
         </motion.p>
 
         <motion.p
@@ -107,27 +106,13 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
           transition={{ duration: 0.8, delay: 0.8 }}
         >
           <button
-            onClick={() => scrollToSection('vision')}
+            onClick={() => scrollToSection('goal')}
             className="px-6 py-3 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-semibold text-base hover:shadow-2xl transform hover:scale-105 transition-all"
           >
             {translations.hero.exploreBtn}
           </button>
         </motion.div>
       </div>
-
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
-      >
-        <div className="w-6 h-10 border-2 border-gray-400 rounded-full flex items-start justify-center p-2">
-          <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1.5 h-1.5 bg-gray-400 rounded-full"
-          />
-        </div>
-      </motion.div>
     </section>
   );
 };
