@@ -60,17 +60,9 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
           <p className="text-2xl text-[#334EA6] font-semibold mb-6">
             {translations.about.subtitle}
           </p>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-6">
-            {translations.about.description}
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            A team of passionate innovators building the future of education technology.
           </p>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="text-xl italic text-[#00C8FF] font-medium"
-          >
-            {translations.about.tagline}
-          </motion.p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
