@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { Heart, Users2, Zap } from 'lucide-react';
 
 interface VisionSectionProps {
@@ -10,6 +10,14 @@ interface VisionSectionProps {
 export const VisionSection = ({ translations }: VisionSectionProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [showCards, setShowCards] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setShowCards(prev => !prev);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
 
   const values = [
     { Icon: Heart, label: 'Empathy' },
@@ -64,52 +72,64 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
           </p>
         </motion.div>
 
-        <div className="flex justify-center items-center gap-12 mt-20">
-          {values.map((value, index) => (
-            <motion.div
-              key={value.label}
-              initial={{ opacity: 0 }}
-              animate={{
-                opacity: [0, 1, 1, 0],
-                scale: [0.8, 1, 1, 0.8],
-                y: [20, 0, 0, -20]
-              }}
-              transition={{
-                duration: 6,
-                repeat: Infinity,
-                delay: index * 2,
-                ease: "easeInOut"
-              }}
-              className="flex flex-col items-center"
-            >
-              <div className="inline-flex p-6 rounded-2xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF] shadow-lg mb-4">
-                <value.Icon size={48} className="text-white" />
-              </div>
-              <p className="text-xl font-semibold text-gray-900">{value.label}</p>
-            </motion.div>
-          ))}
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{
-              opacity: [0, 0, 0, 1, 1, 1],
-              scale: [0.5, 0.5, 0.5, 1.2, 1.1, 1]
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              delay: 4,
-              ease: "easeInOut"
-            }}
-            className="absolute"
-          >
-            <div className="flex flex-col items-center">
-              <div className="text-6xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">
-                NAVANCE
-              </div>
-              <p className="text-sm text-gray-600 mt-2">Navigate + Advance</p>
-            </div>
-          </motion.div>
+        <div className="relative h-80 flex items-center justify-center mt-20">
+          <AnimatePresence mode="wait">
+            {showCards ? (
+              <motion.div
+                key="cards"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.6 }}
+                className="grid grid-cols-3 gap-8"
+              >
+                {values.map((value, index) => (
+                  <motion.div
+                    key={value.label}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.2 }}
+                    className="relative group"
+                  >
+                    <div className="relative h-full p-8 rounded-3xl border-2 border-gray-200 bg-white shadow-lg">
+                      <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF] mb-4 shadow-lg">
+                        <value.Icon size={32} className="text-white" />
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900">
+                        {value.label}
+                      </h3>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="navance"
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6 }}
+                className="flex flex-col items-center"
+              >
+                <motion.div
+                  animate={{
+                    scale: [1, 1.05, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  className="text-center"
+                >
+                  <div className="text-7xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-4">
+                    NAVANCE
+                  </div>
+                  <p className="text-xl text-gray-600">Navigate + Advance</p>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </section>
