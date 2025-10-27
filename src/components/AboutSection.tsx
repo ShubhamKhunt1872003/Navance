@@ -52,38 +52,52 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
-          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-6">
+          <h2 className="text-5xl font-bold text-gray-900 mb-3">
             {translations.about.title}
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-2xl text-[#334EA6] font-semibold mb-6">
             {translations.about.subtitle}
           </p>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-6">
+            {translations.about.description}
+          </p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="text-xl italic text-[#00C8FF] font-medium"
+          >
+            {translations.about.tagline}
+          </motion.p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
           {founders.map((founder, index) => (
             <motion.div
               key={founder.name}
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
+              whileHover={{ y: -10, scale: 1.02 }}
               className="relative group"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-2xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-300" />
-              <div className="relative bg-white rounded-2xl p-6 shadow-lg border border-gray-100 group-hover:border-transparent transition-all duration-300">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-3xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-300" />
+              <div className="relative bg-white rounded-3xl p-8 shadow-lg border border-gray-100 group-hover:border-transparent group-hover:shadow-2xl transition-all duration-300">
                 <div className="flex flex-col items-center">
-                  <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] flex items-center justify-center mb-4">
+                  <motion.div
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    className="w-32 h-32 rounded-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] flex items-center justify-center mb-6 shadow-lg"
+                  >
                     <User size={60} className="text-white" />
-                  </div>
+                  </motion.div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">{founder.name}</h3>
                   <div className="flex flex-wrap gap-2 justify-center">
                     {founder.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-3 py-1 bg-gradient-to-r from-blue-100 to-cyan-100 text-[#334EA6] rounded-full text-sm font-medium"
+                        className="px-3 py-1 bg-gradient-to-r from-blue-100 to-cyan-100 text-[#334EA6] rounded-full text-sm font-medium hover:from-[#334EA6] hover:to-[#00C8FF] hover:text-white transition-all duration-300"
                       >
                         {skill}
                       </span>

@@ -23,16 +23,19 @@ export const Footer = ({ language, onLanguageChange, translations }: FooterProps
                 Navance
               </span>
             </div>
+            <p className="text-gray-400 text-sm text-center md:text-left">
+              {translations.footer.note}
+            </p>
           </div>
 
           <div className="flex flex-col items-center">
             <h3 className="font-semibold text-lg mb-4">Navigation</h3>
             <div className="flex flex-wrap gap-4 justify-center">
-              {['home', 'vision', 'about', 'contact', 'blog'].map((item) => (
+              {['home', 'goal', 'vision', 'about', 'contact', 'blog'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-300 hover:text-[#00C8FF] transition-colors"
                 >
                   {translations.nav[item]}
                 </button>
@@ -47,21 +50,21 @@ export const Footer = ({ language, onLanguageChange, translations }: FooterProps
                 onClick={() => onLanguageChange('en')}
                 className={`px-4 py-2 rounded-lg transition-all ${
                   language === 'en'
-                    ? 'bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white'
+                    ? 'bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white shadow-lg'
                     : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                 }`}
               >
-                🇬🇧 English
+                🇬🇧 EN
               </button>
               <button
                 onClick={() => onLanguageChange('de')}
                 className={`px-4 py-2 rounded-lg transition-all ${
                   language === 'de'
-                    ? 'bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white'
+                    ? 'bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white shadow-lg'
                     : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                 }`}
               >
-                🇩🇪 Deutsch
+                🇩🇪 DE
               </button>
             </div>
           </div>

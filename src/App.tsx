@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { GoalSection } from './components/GoalSection';
 import { VisionSection } from './components/VisionSection';
+import { PhilosophySection } from './components/PhilosophySection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { BlogSection } from './components/BlogSection';
@@ -23,6 +24,7 @@ function App() {
       <HeroSection translations={t} />
       <GoalSection translations={t} />
       <VisionSection translations={t} />
+      <PhilosophySection translations={t} />
       <AboutSection translations={t} />
       <ContactSection translations={t} />
       <BlogSection translations={t} />

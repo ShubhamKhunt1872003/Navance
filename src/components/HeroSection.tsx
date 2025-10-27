@@ -48,7 +48,7 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute top-1/3 right-1/4 w-32 h-32 border-2 border-[#334EA6]/20 rounded-lg"
+          className="absolute top-1/3 right-1/4 w-20 h-20 border-2 border-[#334EA6]/20 rounded-lg"
         />
         <motion.div
           animate={{
@@ -60,7 +60,7 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute bottom-1/3 left-1/4 w-24 h-24 border-2 border-[#00C8FF]/20 rounded-full"
+          className="absolute bottom-1/3 left-1/4 w-16 h-16 border-2 border-[#00C8FF]/20 rounded-full"
         />
       </div>
 
@@ -78,7 +78,7 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
+          className="text-3xl md:text-4xl font-bold text-gray-900 mb-6"
         >
           {translations.hero.headline}
         </motion.h2>
@@ -87,20 +87,28 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto"
+          className="text-lg text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed"
         >
           {translations.hero.subtext}
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="text-xl italic text-[#334EA6] mb-12 font-medium"
+        >
+          "{translations.hero.tagline}"
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          transition={{ duration: 0.8, delay: 0.8 }}
         >
           <button
             onClick={() => scrollToSection('vision')}
-            className="px-8 py-4 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-semibold text-lg hover:shadow-2xl transform hover:scale-105 transition-all"
+            className="px-6 py-3 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-semibold text-base hover:shadow-2xl transform hover:scale-105 transition-all"
           >
             {translations.hero.exploreBtn}
           </button>
