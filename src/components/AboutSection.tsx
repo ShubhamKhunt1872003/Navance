@@ -93,22 +93,9 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
 
         <div className="relative mt-16 overflow-hidden">
           <motion.div
-            className="flex gap-6"
+            className="flex gap-8"
             animate={controls}
             style={{ width: 'fit-content' }}
-            onHoverStart={() => controls.stop()}
-            onHoverEnd={() => {
-              controls.start({
-                x: [controls.get().x as number, -100 * founders.length / 2],
-                transition: {
-                  x: {
-                    duration: 30,
-                    repeat: Infinity,
-                    ease: "linear",
-                  },
-                },
-              });
-            }}
           >
             {founders.map((founder, index) => (
               <motion.div
@@ -116,20 +103,20 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
                 initial={{ opacity: 0, y: 50 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: (index % 5) * 0.1 }}
-                className="flex-shrink-0 w-[480px] group cursor-pointer"
+                className="flex-shrink-0 w-[400px] group"
               >
-                <div className="relative bg-white rounded-xl p-10 shadow-md border border-gray-200 hover:border-[#334EA6] hover:shadow-2xl transition-all duration-500 h-full">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="w-28 h-28 rounded-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] flex items-center justify-center mb-6 shadow-md group-hover:shadow-xl group-hover:scale-105 transition-all duration-300">
-                      <User size={56} className="text-white" />
+                <div className="relative bg-white rounded-2xl p-8 shadow-lg border border-gray-200 hover:border-[#334EA6] hover:shadow-xl transition-all duration-300 h-full">
+                  <div className="flex flex-col items-center">
+                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] flex items-center justify-center mb-4 shadow-md group-hover:shadow-lg transition-shadow duration-300">
+                      <User size={48} className="text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2 tracking-tight">{founder.name}</h3>
-                    <p className="text-base text-[#334EA6] font-semibold mb-6">{founder.role}</p>
-                    <div className="flex flex-wrap gap-2 justify-center mt-2">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{founder.name}</h3>
+                    <p className="text-sm text-[#334EA6] font-semibold mb-4">{founder.role}</p>
+                    <div className="flex flex-wrap gap-2 justify-center">
                       {founder.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="px-4 py-2 bg-blue-50 text-[#334EA6] rounded-lg text-sm font-medium border border-blue-100 group-hover:bg-blue-100 group-hover:border-[#334EA6] transition-all duration-300"
+                          className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium group-hover:bg-gray-200 transition-colors duration-300"
                         >
                           {skill}
                         </span>
