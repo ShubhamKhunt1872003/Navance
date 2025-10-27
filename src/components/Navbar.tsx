@@ -1,14 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Globe } from 'lucide-react';
 
 interface NavbarProps {
-  language: 'en' | 'de';
-  onLanguageChange: (lang: 'en' | 'de') => void;
   translations: any;
 }
 
-export const Navbar = ({ language, onLanguageChange, translations }: NavbarProps) => {
+export const Navbar = ({ translations }: NavbarProps) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -52,14 +49,6 @@ export const Navbar = ({ language, onLanguageChange, translations }: NavbarProps
               </button>
             ))}
           </div>
-
-          <button
-            onClick={() => onLanguageChange(language === 'en' ? 'de' : 'en')}
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white hover:shadow-lg transition-all"
-          >
-            <Globe size={18} />
-            <span>{language === 'en' ? '🇬🇧 EN' : '🇩🇪 DE'}</span>
-          </button>
         </div>
       </div>
     </motion.nav>

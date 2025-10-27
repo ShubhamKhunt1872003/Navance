@@ -96,6 +96,19 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
             className="flex gap-8"
             animate={controls}
             style={{ width: 'fit-content' }}
+            onHoverStart={() => controls.stop()}
+            onHoverEnd={() => {
+              controls.start({
+                x: [0, -100 * founders.length / 2],
+                transition: {
+                  x: {
+                    duration: 30,
+                    repeat: Infinity,
+                    ease: "linear",
+                  },
+                },
+              });
+            }}
           >
             {founders.map((founder, index) => (
               <motion.div

@@ -9,7 +9,7 @@ interface BlogSectionProps {
 
 export const BlogSection = ({ translations }: BlogSectionProps) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, amount: 0.3 });
 
   return (
     <section id="blog" ref={ref} className="relative py-32 bg-gradient-to-br from-blue-50/50 to-cyan-50/50 overflow-hidden">
