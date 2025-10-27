@@ -15,17 +15,17 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
     {
       icon: Sparkles,
       title: translations.vision.cards.personalization,
-      color: 'from-purple-500 to-pink-500'
+      color: 'from-[#334EA6] to-[#00C8FF]'
     },
     {
       icon: Globe2,
       title: translations.vision.cards.accessibility,
-      color: 'from-blue-500 to-cyan-500'
+      color: 'from-[#00C8FF] to-cyan-400'
     },
     {
       icon: Users2,
       title: translations.vision.cards.collaboration,
-      color: 'from-green-500 to-emerald-500'
+      color: 'from-[#334EA6] to-blue-400'
     }
   ];
 
@@ -42,7 +42,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-[#002BFF]/20 to-[#00C8FF]/20 rounded-full blur-3xl"
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-[#334EA6]/20 to-[#00C8FF]/20 rounded-full blur-3xl"
         />
       </div>
 
@@ -53,7 +53,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#002BFF] to-[#00C8FF] bg-clip-text text-transparent mb-6">
+          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-6">
             {translations.vision.title}
           </h2>
           <p className="text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">

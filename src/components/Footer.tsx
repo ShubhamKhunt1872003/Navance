@@ -19,7 +19,7 @@ export const Footer = ({ language, onLanguageChange, translations }: FooterProps
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center gap-3 mb-4">
               <img src="/NAVANCE (2).png" alt="Navance Logo" className="h-10 w-10 object-contain" />
-              <span className="text-2xl font-bold bg-gradient-to-r from-[#002BFF] to-[#00C8FF] bg-clip-text text-transparent">
+              <span className="text-2xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">
                 Navance
               </span>
             </div>
@@ -47,7 +47,7 @@ export const Footer = ({ language, onLanguageChange, translations }: FooterProps
                 onClick={() => onLanguageChange('en')}
                 className={`px-4 py-2 rounded-lg transition-all ${
                   language === 'en'
-                    ? 'bg-gradient-to-r from-[#002BFF] to-[#00C8FF] text-white'
+                    ? 'bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white'
                     : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                 }`}
               >
@@ -57,7 +57,7 @@ export const Footer = ({ language, onLanguageChange, translations }: FooterProps
                 onClick={() => onLanguageChange('de')}
                 className={`px-4 py-2 rounded-lg transition-all ${
                   language === 'de'
-                    ? 'bg-gradient-to-r from-[#002BFF] to-[#00C8FF] text-white'
+                    ? 'bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white'
                     : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                 }`}
               >

@@ -24,7 +24,7 @@ export const BlogSection = ({ translations }: BlogSectionProps) => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-[#002BFF]/5 to-[#00C8FF]/5 rounded-full blur-3xl"
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-[#334EA6]/5 to-[#00C8FF]/5 rounded-full blur-3xl"
         />
       </div>
 
@@ -35,7 +35,7 @@ export const BlogSection = ({ translations }: BlogSectionProps) => {
           transition={{ duration: 0.8 }}
           className="text-center"
         >
-          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#002BFF] to-[#00C8FF] bg-clip-text text-transparent mb-12">
+          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-12">
             {translations.blog.title}
           </h2>
 
@@ -56,7 +56,7 @@ export const BlogSection = ({ translations }: BlogSectionProps) => {
                   ease: "easeInOut"
                 }}
               >
-                <FileText size={60} className="mx-auto text-[#002BFF] mb-6" />
+                <FileText size={60} className="mx-auto text-[#334EA6] mb-6" />
               </motion.div>
               <p className="text-xl text-gray-600 font-medium">
                 {translations.blog.comingSoon}

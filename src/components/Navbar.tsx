@@ -36,7 +36,7 @@ export const Navbar = ({ language, onLanguageChange, translations }: NavbarProps
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection('home')}>
             <img src="/NAVANCE (2).png" alt="Navance Logo" className="h-10 w-10 object-contain" />
-            <span className="text-2xl font-bold bg-gradient-to-r from-[#002BFF] to-[#00C8FF] bg-clip-text text-transparent">
+            <span className="text-2xl font-bold text-[#334EA6]">
               Navance
             </span>
           </div>
@@ -46,7 +46,7 @@ export const Navbar = ({ language, onLanguageChange, translations }: NavbarProps
               <button
                 key={item}
                 onClick={() => scrollToSection(item)}
-                className="text-gray-700 hover:text-[#002BFF] transition-colors font-medium"
+                className="text-gray-700 hover:text-[#334EA6] transition-colors font-medium"
               >
                 {translations.nav[item]}
               </button>
@@ -55,7 +55,7 @@ export const Navbar = ({ language, onLanguageChange, translations }: NavbarProps
 
           <button
             onClick={() => onLanguageChange(language === 'en' ? 'de' : 'en')}
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#002BFF] to-[#00C8FF] text-white hover:shadow-lg transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white hover:shadow-lg transition-all"
           >
             <Globe size={18} />
             <span>{language === 'en' ? '🇬🇧 EN' : '🇩🇪 DE'}</span>

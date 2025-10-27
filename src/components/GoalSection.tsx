@@ -30,7 +30,7 @@ export const GoalSection = ({ translations }: GoalSectionProps) => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-0 left-1/4 w-64 h-64 bg-gradient-to-br from-[#002BFF]/10 to-transparent rounded-full blur-2xl"
+          className="absolute top-0 left-1/4 w-64 h-64 bg-gradient-to-br from-[#334EA6]/10 to-transparent rounded-full blur-2xl"
         />
         <motion.div
           animate={{
@@ -53,7 +53,7 @@ export const GoalSection = ({ translations }: GoalSectionProps) => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#002BFF] to-[#00C8FF] bg-clip-text text-transparent mb-6">
+          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-6">
             {translations.goal.title}
           </h2>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
@@ -70,7 +70,7 @@ export const GoalSection = ({ translations }: GoalSectionProps) => {
               transition={{ duration: 0.6, delay: index * 0.2 }}
               className="flex flex-col items-center gap-4 p-8 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 hover:shadow-xl transition-shadow"
             >
-              <div className="p-6 rounded-full bg-gradient-to-br from-[#002BFF] to-[#00C8FF]">
+              <div className="p-6 rounded-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF]">
                 <Icon size={40} className="text-white" />
               </div>
               <h3 className="text-2xl font-semibold text-gray-900">{label}</h3>

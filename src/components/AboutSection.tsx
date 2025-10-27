@@ -32,7 +32,7 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-1/4 left-0 w-64 h-64 bg-gradient-to-br from-[#002BFF]/5 to-transparent rounded-full blur-2xl"
+          className="absolute top-1/4 left-0 w-64 h-64 bg-gradient-to-br from-[#334EA6]/5 to-transparent rounded-full blur-2xl"
         />
         <motion.div
           animate={{
@@ -54,7 +54,7 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#002BFF] to-[#00C8FF] bg-clip-text text-transparent mb-6">
+          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-6">
             {translations.about.title}
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -72,10 +72,10 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
               whileHover={{ y: -10 }}
               className="relative group"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#002BFF] to-[#00C8FF] rounded-2xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-2xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-300" />
               <div className="relative bg-white rounded-2xl p-6 shadow-lg border border-gray-100 group-hover:border-transparent transition-all duration-300">
                 <div className="flex flex-col items-center">
-                  <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#002BFF] to-[#00C8FF] flex items-center justify-center mb-4">
+                  <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] flex items-center justify-center mb-4">
                     <User size={60} className="text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">{founder.name}</h3>
@@ -83,7 +83,7 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
                     {founder.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-3 py-1 bg-gradient-to-r from-blue-100 to-cyan-100 text-[#002BFF] rounded-full text-sm font-medium"
+                        className="px-3 py-1 bg-gradient-to-r from-blue-100 to-cyan-100 text-[#334EA6] rounded-full text-sm font-medium"
                       >
                         {skill}
                       </span>

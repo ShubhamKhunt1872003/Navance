@@ -11,7 +11,7 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 to-cyan-50">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 via-blue-50/30 to-cyan-50/30">
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           animate={{
@@ -23,7 +23,7 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-1/4 -left-20 w-96 h-96 bg-gradient-to-br from-[#002BFF]/20 to-[#00C8FF]/20 rounded-full blur-3xl"
+          className="absolute top-1/4 -left-20 w-96 h-96 bg-gradient-to-br from-[#334EA6]/15 to-[#00C8FF]/10 rounded-full blur-3xl"
         />
         <motion.div
           animate={{
@@ -35,22 +35,44 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute bottom-1/4 -right-20 w-96 h-96 bg-gradient-to-tl from-[#00C8FF]/20 to-[#002BFF]/20 rounded-full blur-3xl"
+          className="absolute bottom-1/4 -right-20 w-96 h-96 bg-gradient-to-tl from-[#00C8FF]/15 to-[#334EA6]/10 rounded-full blur-3xl"
+        />
+
+        <motion.div
+          animate={{
+            y: [0, -50, 0],
+            x: [0, 30, 0],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-1/3 right-1/4 w-32 h-32 border-2 border-[#334EA6]/20 rounded-lg"
+        />
+        <motion.div
+          animate={{
+            y: [0, 40, 0],
+            x: [0, -20, 0],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute bottom-1/3 left-1/4 w-24 h-24 border-2 border-[#00C8FF]/20 rounded-full"
         />
       </div>
 
       <div className="relative z-10 text-center px-6 max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+        <motion.h1
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="flex items-center justify-center gap-4 mb-8"
+          className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-8"
         >
-          <img src="/NAVANCE (2).png" alt="Navance Logo" className="h-24 w-24 object-contain" />
-          <h1 className="text-6xl md:text-7xl font-bold bg-gradient-to-r from-[#002BFF] to-[#00C8FF] bg-clip-text text-transparent">
-            Navance
-          </h1>
-        </motion.div>
+          Navance
+        </motion.h1>
 
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -78,15 +100,9 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
         >
           <button
             onClick={() => scrollToSection('vision')}
-            className="px-8 py-4 bg-gradient-to-r from-[#002BFF] to-[#00C8FF] text-white rounded-full font-semibold text-lg hover:shadow-2xl transform hover:scale-105 transition-all"
+            className="px-8 py-4 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-semibold text-lg hover:shadow-2xl transform hover:scale-105 transition-all"
           >
             {translations.hero.exploreBtn}
-          </button>
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="px-8 py-4 bg-white text-[#002BFF] rounded-full font-semibold text-lg border-2 border-[#002BFF] hover:bg-[#002BFF] hover:text-white transition-all"
-          >
-            {translations.hero.contactBtn}
           </button>
         </motion.div>
       </div>

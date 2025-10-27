@@ -57,7 +57,7 @@ export const ContactSection = ({ translations }: ContactSectionProps) => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-1/4 right-0 w-96 h-96 bg-gradient-to-br from-[#002BFF]/10 to-transparent rounded-full blur-3xl"
+          className="absolute top-1/4 right-0 w-96 h-96 bg-gradient-to-br from-[#334EA6]/10 to-transparent rounded-full blur-3xl"
         />
       </div>
 
@@ -68,7 +68,7 @@ export const ContactSection = ({ translations }: ContactSectionProps) => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#002BFF] to-[#00C8FF] bg-clip-text text-transparent mb-6">
+          <h2 className="text-5xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-6">
             {translations.contact.title}
           </h2>
           <p className="text-xl text-gray-700 max-w-2xl mx-auto">
@@ -94,7 +94,7 @@ export const ContactSection = ({ translations }: ContactSectionProps) => {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#002BFF] focus:ring-2 focus:ring-[#002BFF]/20 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#334EA6] focus:ring-2 focus:ring-[#334EA6]/20 outline-none transition-all"
                 />
               </div>
 
@@ -107,7 +107,7 @@ export const ContactSection = ({ translations }: ContactSectionProps) => {
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#002BFF] focus:ring-2 focus:ring-[#002BFF]/20 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#334EA6] focus:ring-2 focus:ring-[#334EA6]/20 outline-none transition-all"
                 />
               </div>
 
@@ -129,7 +129,7 @@ export const ContactSection = ({ translations }: ContactSectionProps) => {
                 disabled={isSubmitting}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full px-8 py-4 bg-gradient-to-r from-[#002BFF] to-[#00C8FF] text-white rounded-xl font-semibold text-lg flex items-center justify-center gap-2 hover:shadow-xl transition-all disabled:opacity-50"
+                className="w-full px-8 py-4 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-xl font-semibold text-lg flex items-center justify-center gap-2 hover:shadow-xl transition-all disabled:opacity-50"
               >
                 {isSubmitting ? (
                   'Sending...'
