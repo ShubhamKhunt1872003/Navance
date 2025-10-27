@@ -1,0 +1,27 @@
+[
+  {
+    "name": "John Doe",
+    "photo": "/founders/john.jpg",
+    "skills": ["Leadership", "Backend Development", "Cloud Architecture"]
+  },
+  {
+    "name": "Emma Schmidt",
+    "photo": "/founders/emma.jpg",
+    "skills": ["UI/UX Design", "Frontend Engineering", "Brand Strategy"]
+  },
+  {
+    "name": "Lucas Weber",
+    "photo": "/founders/lucas.jpg",
+    "skills": ["AI Engineering", "Data Science", "Automation"]
+  },
+  {
+    "name": "Sophie Müller",
+    "photo": "/founders/sophie.jpg",
+    "skills": ["Project Management", "Research", "Product Design"]
+  },
+  {
+    "name": "Markus Klein",
+    "photo": "/founders/markus.jpg",
+    "skills": ["DevOps", "Security", "System Architecture"]
+  }
+]
