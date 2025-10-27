@@ -1,6 +1,7 @@
 export interface Founder {
   name: string;
   photo: string;
+  role: string;
   skills: string[];
 }
 

@@ -2,26 +2,31 @@
   {
     "name": "John Doe",
     "photo": "/founders/john.jpg",
+    "role": "Co-Founder & CEO",
     "skills": ["Leadership", "Backend Development", "Cloud Architecture"]
   },
   {
     "name": "Emma Schmidt",
     "photo": "/founders/emma.jpg",
+    "role": "Co-Founder & CTO",
     "skills": ["UI/UX Design", "Frontend Engineering", "Brand Strategy"]
   },
   {
     "name": "Lucas Weber",
     "photo": "/founders/lucas.jpg",
+    "role": "Co-Founder & Chief AI Officer",
     "skills": ["AI Engineering", "Data Science", "Automation"]
   },
   {
     "name": "Sophie Müller",
     "photo": "/founders/sophie.jpg",
+    "role": "Co-Founder & CPO",
     "skills": ["Project Management", "Research", "Product Design"]
   },
   {
     "name": "Markus Klein",
     "photo": "/founders/markus.jpg",
+    "role": "Co-Founder & CTO",
     "skills": ["DevOps", "Security", "System Architecture"]
   }
 ]
