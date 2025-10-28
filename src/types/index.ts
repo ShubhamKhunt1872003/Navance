@@ -3,6 +3,9 @@ export interface Founder {
   photo: string;
   role: string;
   skills: string[];
+  linkedin?: string;
+  email?: string;
+  github?: string;
 }
 
 export interface Language {

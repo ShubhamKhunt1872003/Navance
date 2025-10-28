@@ -1,7 +1,7 @@
 import { motion, useAnimationControls } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { User } from 'lucide-react';
+import { User, Linkedin, Mail, Github } from 'lucide-react';
 import type { Founder } from '../types';
 
 interface AboutSectionProps {
@@ -125,6 +125,38 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
                     </div>
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">{founder.name}</h3>
                     <p className="text-sm text-[#334EA6] font-semibold mb-4">{founder.role}</p>
+
+                    <div className="flex gap-3 mb-4">
+                      {founder.linkedin && (
+                        <a
+                          href={founder.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#0077B5] flex items-center justify-center transition-all duration-300 group/icon"
+                        >
+                          <Linkedin size={20} className="text-gray-700 group-hover/icon:text-white transition-colors duration-300" />
+                        </a>
+                      )}
+                      {founder.email && (
+                        <a
+                          href={`mailto:${founder.email}`}
+                          className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#334EA6] flex items-center justify-center transition-all duration-300 group/icon"
+                        >
+                          <Mail size={20} className="text-gray-700 group-hover/icon:text-white transition-colors duration-300" />
+                        </a>
+                      )}
+                      {founder.github && (
+                        <a
+                          href={founder.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#181717] flex items-center justify-center transition-all duration-300 group/icon"
+                        >
+                          <Github size={20} className="text-gray-700 group-hover/icon:text-white transition-colors duration-300" />
+                        </a>
+                      )}
+                    </div>
+
                     <div className="flex flex-wrap gap-2 justify-center">
                       {founder.skills.map((skill) => (
                         <span

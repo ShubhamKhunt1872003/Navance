@@ -3,30 +3,45 @@
     "name": "John Doe",
     "photo": "/founders/john.jpg",
     "role": "Co-Founder & CEO",
-    "skills": ["Leadership", "Backend Development", "Cloud Architecture"]
+    "skills": ["Leadership", "Backend Development", "Cloud Architecture"],
+    "linkedin": "https://linkedin.com/in/johndoe",
+    "email": "john@navance.com",
+    "github": "https://github.com/johndoe"
   },
   {
     "name": "Emma Schmidt",
     "photo": "/founders/emma.jpg",
     "role": "Co-Founder & CTO",
-    "skills": ["UI/UX Design", "Frontend Engineering", "Brand Strategy"]
+    "skills": ["UI/UX Design", "Frontend Engineering", "Brand Strategy"],
+    "linkedin": "https://linkedin.com/in/emmasschmidt",
+    "email": "emma@navance.com",
+    "github": "https://github.com/emmasschmidt"
   },
   {
     "name": "Lucas Weber",
     "photo": "/founders/lucas.jpg",
     "role": "Co-Founder & Chief AI Officer",
-    "skills": ["AI Engineering", "Data Science", "Automation"]
+    "skills": ["AI Engineering", "Data Science", "Automation"],
+    "linkedin": "https://linkedin.com/in/lucasweber",
+    "email": "lucas@navance.com",
+    "github": "https://github.com/lucasweber"
   },
   {
     "name": "Sophie Müller",
     "photo": "/founders/sophie.jpg",
     "role": "Co-Founder & CPO",
-    "skills": ["Project Management", "Research", "Product Design"]
+    "skills": ["Project Management", "Research", "Product Design"],
+    "linkedin": "https://linkedin.com/in/sophiemueller",
+    "email": "sophie@navance.com",
+    "github": "https://github.com/sophiemueller"
   },
   {
     "name": "Markus Klein",
     "photo": "/founders/markus.jpg",
     "role": "Co-Founder & CTO",
-    "skills": ["DevOps", "Security", "System Architecture"]
+    "skills": ["DevOps", "Security", "System Architecture"],
+    "linkedin": "https://linkedin.com/in/markusklein",
+    "email": "markus@navance.com",
+    "github": "https://github.com/markusklein"
   }
 ]
