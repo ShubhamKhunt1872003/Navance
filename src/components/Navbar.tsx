@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Globe } from 'lucide-react';
 
 interface NavbarProps {
   translations: any;
+  currentLanguage?: string;
+  onLanguageChange?: (lang: string) => void;
 }
 
-export const Navbar = ({ translations }: NavbarProps) => {
+export const Navbar = ({ translations, currentLanguage = 'en', onLanguageChange }: NavbarProps) => {
   const [scrolled, setScrolled] = useState(false);
+  const [showLanguages, setShowLanguages] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,7 +54,44 @@ export const Navbar = ({ translations }: NavbarProps) => {
             ))}
           </div>
 
-          <div className="w-24"></div>
+          <div className="relative">
+            <button
+              onClick={() => setShowLanguages(!showLanguages)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white font-medium hover:shadow-lg transition-all duration-300"
+            >
+              <Globe size={20} />
+              <span className="uppercase">{currentLanguage}</span>
+            </button>
+
+            {showLanguages && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="absolute right-0 mt-2 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden min-w-[120px]"
+              >
+                <button
+                  onClick={() => {
+                    onLanguageChange?.('en');
+                    setShowLanguages(false);
+                  }}
+                  className="w-full px-4 py-2 text-left hover:bg-gray-100 transition-colors flex items-center gap-2"
+                >
+                  <span>🇬🇧</span>
+                  <span>English</span>
+                </button>
+                <button
+                  onClick={() => {
+                    onLanguageChange?.('de');
+                    setShowLanguages(false);
+                  }}
+                  className="w-full px-4 py-2 text-left hover:bg-gray-100 transition-colors flex items-center gap-2"
+                >
+                  <span>🇩🇪</span>
+                  <span>Deutsch</span>
+                </button>
+              </motion.div>
+            )}
+          </div>
         </div>
       </div>
     </motion.nav>

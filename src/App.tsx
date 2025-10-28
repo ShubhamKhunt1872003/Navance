@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { GoalSection } from './components/GoalSection';
@@ -10,11 +11,16 @@ import { Footer } from './components/Footer';
 import { translations } from './translations';
 
 function App() {
-  const t = translations.en;
+  const [language, setLanguage] = useState<'en' | 'de'>('en');
+  const t = translations[language];
 
   return (
     <div className="min-h-screen bg-white">
-      <Navbar translations={t} />
+      <Navbar
+        translations={t}
+        currentLanguage={language}
+        onLanguageChange={(lang) => setLanguage(lang as 'en' | 'de')}
+      />
       <HeroSection translations={t} />
       <GoalSection translations={t} />
       <VisionSection translations={t} />
