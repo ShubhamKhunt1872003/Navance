@@ -32,7 +32,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection('home')}>
-            <img src="/NAVANCE (2).png" alt="Navance Logo" className="h-10 w-10 object-contain" />
+            <img src="/NAVANCE (2).png" alt="Navance Logo" className="h-12 w-12 object-contain" />
             <span className="text-2xl font-bold text-[#334EA6]">
               Navance
             </span>
