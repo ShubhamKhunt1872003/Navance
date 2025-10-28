@@ -18,18 +18,20 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
     fetch('/founders.json')
       .then(res => res.json())
       .then(data => {
-        setFounders([...data, ...data]);
+        setFounders([...data, ...data, ...data]);
       })
       .catch(err => console.error('Error loading founders:', err));
   }, []);
 
   useEffect(() => {
     if (founders.length > 0) {
+      const cardWidth = 400 + 32;
+      const totalWidth = cardWidth * (founders.length / 3);
       controls.start({
-        x: [0, -100 * founders.length / 2],
+        x: [0, -totalWidth],
         transition: {
           x: {
-            duration: 30,
+            duration: 20,
             repeat: Infinity,
             ease: "linear",
           },
@@ -91,18 +93,38 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
           </motion.p>
         </motion.div>
 
-        <div className="relative mt-16 overflow-hidden">
+        <div className="relative mt-16 overflow-hidden cursor-grab active:cursor-grabbing">
           <motion.div
             className="flex gap-8"
             animate={controls}
+            drag="x"
+            dragConstraints={{ left: -400 * 5 * 2, right: 0 }}
+            dragElastic={0.1}
             style={{ width: 'fit-content' }}
-            onHoverStart={() => controls.stop()}
-            onHoverEnd={() => {
+            onDragStart={() => controls.stop()}
+            onDragEnd={() => {
+              const cardWidth = 400 + 32;
+              const totalWidth = cardWidth * (founders.length / 3);
               controls.start({
-                x: [0, -100 * founders.length / 2],
+                x: [0, -totalWidth],
                 transition: {
                   x: {
-                    duration: 30,
+                    duration: 20,
+                    repeat: Infinity,
+                    ease: "linear",
+                  },
+                },
+              });
+            }}
+            onHoverStart={() => controls.stop()}
+            onHoverEnd={() => {
+              const cardWidth = 400 + 32;
+              const totalWidth = cardWidth * (founders.length / 3);
+              controls.start({
+                x: [0, -totalWidth],
+                transition: {
+                  x: {
+                    duration: 20,
                     repeat: Infinity,
                     ease: "linear",
                   },
