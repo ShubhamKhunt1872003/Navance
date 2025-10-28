@@ -38,7 +38,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-0 left-1/4 w-64 h-64 bg-gradient-to-br from-[#334EA6]/10 to-transparent rounded-full blur-2xl"
+          className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-br from-[#334EA6]/10 to-transparent rounded-full blur-3xl"
         />
         <motion.div
           animate={{
@@ -50,29 +50,41 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute bottom-0 right-1/4 w-96 h-96 bg-gradient-to-tl from-[#00C8FF]/10 to-transparent rounded-full blur-2xl"
+          className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-gradient-to-tl from-[#00C8FF]/10 to-transparent rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, 90, 0],
+          }}
+          transition={{
+            duration: 30,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-[#334EA6]/5 to-[#00C8FF]/5 rounded-full blur-3xl"
         />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-5xl font-bold text-gray-900 mb-3">
+          <h2 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
             {translations.vision.title}
           </h2>
-          <p className="text-2xl text-[#334EA6] font-semibold mb-8">
+          <p className="text-2xl lg:text-3xl text-[#334EA6] font-semibold mb-8">
             {translations.vision.subtitle}
           </p>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
             {translations.vision.description}
           </p>
         </motion.div>
 
-        <div className="relative h-64 flex items-center justify-center">
+        <div className="relative min-h-[500px] flex items-center justify-center">
           <AnimatePresence mode="wait">
             {showCards ? (
               <motion.div
@@ -81,7 +93,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.6 }}
-                className="grid grid-cols-3 gap-8"
+                className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 w-full max-w-6xl"
               >
                 {values.map((value, index) => (
                   <motion.div
@@ -91,17 +103,41 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                     transition={{ delay: index * 0.2 }}
                     className="relative group"
                   >
-                    <div className="relative h-full p-6 rounded-3xl border-2 border-gray-200 bg-white shadow-lg">
-                      <div className="inline-flex p-3 rounded-2xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF] mb-3 shadow-lg">
-                        <value.Icon size={28} className="text-white" />
+                    <motion.div
+                      whileHover={{ y: -10, scale: 1.02 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                      className="relative h-full"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-br from-[#334EA6]/20 to-[#00C8FF]/20 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100" />
+                      <div className="relative h-full p-8 lg:p-10 rounded-3xl border-2 border-gray-200 bg-white shadow-lg group-hover:shadow-2xl group-hover:border-[#334EA6] transition-all duration-300">
+                        <div className="flex flex-col items-center text-center">
+                          <motion.div
+                            whileHover={{ rotate: 360, scale: 1.1 }}
+                            transition={{ duration: 0.6 }}
+                            className="inline-flex p-5 lg:p-6 rounded-2xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF] mb-6 shadow-lg"
+                          >
+                            <value.Icon size={48} className="text-white" />
+                          </motion.div>
+                          <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
+                            {value.label}
+                          </h3>
+                          <p className="text-base lg:text-lg text-gray-600 leading-relaxed">
+                            {value.description}
+                          </p>
+                        </div>
+                        <motion.div
+                          className="absolute inset-0 rounded-3xl border-2 border-transparent"
+                          animate={{
+                            borderColor: ['rgba(51, 78, 166, 0)', 'rgba(51, 78, 166, 0.3)', 'rgba(51, 78, 166, 0)'],
+                          }}
+                          transition={{
+                            duration: 3,
+                            repeat: Infinity,
+                            delay: index * 0.5,
+                          }}
+                        />
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">
-                        {value.label}
-                      </h3>
-                      <p className="text-sm text-gray-600">
-                        {value.description}
-                      </p>
-                    </div>
+                    </motion.div>
                   </motion.div>
                 ))}
               </motion.div>
@@ -112,13 +148,13 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6 }}
-                className="relative flex items-center justify-center"
+                className="relative flex items-center justify-center w-full"
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 0.3, scale: 2 }}
-                  transition={{ duration: 1 }}
-                  className="absolute w-96 h-96 bg-gradient-to-br from-[#334EA6]/30 to-[#00C8FF]/30 rounded-full blur-3xl"
+                  animate={{ opacity: 0.2, scale: 2.5 }}
+                  transition={{ duration: 1.2 }}
+                  className="absolute w-[600px] h-[600px] bg-gradient-to-br from-[#334EA6]/40 to-[#00C8FF]/40 rounded-full blur-3xl"
                 />
                 <motion.div
                   animate={{
@@ -129,12 +165,55 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                     repeat: Infinity,
                     ease: "linear"
                   }}
-                  className="absolute w-80 h-80"
+                  className="absolute w-[500px] h-[500px]"
                 >
-                  <div className="absolute top-0 left-1/2 w-3 h-3 bg-[#334EA6] rounded-full -translate-x-1/2" />
-                  <div className="absolute bottom-0 left-1/2 w-3 h-3 bg-[#00C8FF] rounded-full -translate-x-1/2" />
-                  <div className="absolute left-0 top-1/2 w-3 h-3 bg-[#334EA6] rounded-full -translate-y-1/2" />
-                  <div className="absolute right-0 top-1/2 w-3 h-3 bg-[#00C8FF] rounded-full -translate-y-1/2" />
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.3, 1],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <div className="absolute top-0 left-1/2 w-4 h-4 bg-[#334EA6] rounded-full -translate-x-1/2 shadow-lg" />
+                    <div className="absolute bottom-0 left-1/2 w-4 h-4 bg-[#00C8FF] rounded-full -translate-x-1/2 shadow-lg" />
+                    <div className="absolute left-0 top-1/2 w-4 h-4 bg-[#334EA6] rounded-full -translate-y-1/2 shadow-lg" />
+                    <div className="absolute right-0 top-1/2 w-4 h-4 bg-[#00C8FF] rounded-full -translate-y-1/2 shadow-lg" />
+                  </motion.div>
+                </motion.div>
+                <motion.div
+                  animate={{
+                    rotate: [0, -360],
+                  }}
+                  transition={{
+                    duration: 12,
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                  className="absolute w-[400px] h-[400px]"
+                >
+                  {[...Array(8)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      animate={{
+                        scale: [1, 1.5, 1],
+                        opacity: [0.3, 0.7, 0.3],
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        delay: i * 0.3,
+                      }}
+                      className="absolute w-2 h-2 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] rounded-full"
+                      style={{
+                        top: '50%',
+                        left: '50%',
+                        transform: `rotate(${i * 45}deg) translateX(200px) translateY(-50%)`,
+                      }}
+                    />
+                  ))}
                 </motion.div>
                 <motion.div
                   animate={{
@@ -145,7 +224,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="relative z-10 text-7xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent"
+                  className="relative z-10 text-6xl lg:text-8xl xl:text-9xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent"
                 >
                   NAVANCE
                 </motion.div>
