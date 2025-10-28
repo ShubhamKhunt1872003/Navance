@@ -120,7 +120,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden overflow-hidden"
+              className="md:hidden overflow-hidden bg-white/95 backdrop-blur-lg rounded-lg mt-4 shadow-lg"
             >
               <div className="py-4 flex flex-col gap-3">
                 {['home', 'goal', 'vision', 'about', 'contact', 'blog'].map((item) => (
@@ -136,36 +136,54 @@ export const Navbar = ({ translations }: NavbarProps) => {
                 <div className="border-t border-gray-200 my-2"></div>
 
                 <div className="px-4 py-2">
-                  <p className="text-sm font-semibold text-gray-500 mb-3">Connect With Us</p>
-                  <div className="flex flex-col gap-2">
-                    <a
-                      href="https://linkedin.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
-                    >
-                      <Linkedin size={20} className="text-[#0077B5]" />
-                      <span className="text-gray-700">LinkedIn</span>
-                    </a>
-                    <a
-                      href="https://instagram.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
-                    >
-                      <Instagram size={20} className="text-[#E4405F]" />
-                      <span className="text-gray-700">Instagram</span>
-                    </a>
-                    <a
-                      href="https://twitter.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
-                    >
-                      <Twitter size={20} className="text-[#1DA1F2]" />
-                      <span className="text-gray-700">X (Twitter)</span>
-                    </a>
-                  </div>
+                  <button
+                    onClick={() => setShowSocial(!showSocial)}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white font-medium hover:shadow-lg transition-all duration-300 w-full justify-center"
+                  >
+                    <Share2 size={20} />
+                    <span>Connect</span>
+                  </button>
+
+                  <AnimatePresence>
+                    {showSocial && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="overflow-hidden mt-3"
+                      >
+                        <div className="flex flex-col gap-2">
+                          <a
+                            href="https://linkedin.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
+                          >
+                            <Linkedin size={20} className="text-[#0077B5]" />
+                            <span className="text-gray-700">LinkedIn</span>
+                          </a>
+                          <a
+                            href="https://instagram.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
+                          >
+                            <Instagram size={20} className="text-[#E4405F]" />
+                            <span className="text-gray-700">Instagram</span>
+                          </a>
+                          <a
+                            href="https://twitter.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
+                          >
+                            <Twitter size={20} className="text-[#1DA1F2]" />
+                            <span className="text-gray-700">X (Twitter)</span>
+                          </a>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
             </motion.div>
