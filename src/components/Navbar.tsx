@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Linkedin, Instagram, Twitter, Share2 } from 'lucide-react';
+import { Linkedin, Instagram, Twitter, Share2, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   translations: any;
@@ -9,6 +9,7 @@ interface NavbarProps {
 export const Navbar = ({ translations }: NavbarProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [showSocial, setShowSocial] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,6 +22,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: 'smooth' });
+    setShowMobileMenu(false);
   };
 
   return (
@@ -52,7 +54,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
             ))}
           </div>
 
-          <div className="relative">
+          <div className="hidden md:block relative">
             <button
               onClick={() => setShowSocial(!showSocial)}
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white font-medium hover:shadow-lg transition-all duration-300"
@@ -103,7 +105,72 @@ export const Navbar = ({ translations }: NavbarProps) => {
               )}
             </AnimatePresence>
           </div>
+
+          <button
+            onClick={() => setShowMobileMenu(!showMobileMenu)}
+            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            {showMobileMenu ? <X size={24} className="text-gray-700" /> : <Menu size={24} className="text-gray-700" />}
+          </button>
         </div>
+
+        <AnimatePresence>
+          {showMobileMenu && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden overflow-hidden"
+            >
+              <div className="py-4 flex flex-col gap-3">
+                {['home', 'goal', 'vision', 'about', 'contact', 'blog'].map((item) => (
+                  <button
+                    key={item}
+                    onClick={() => scrollToSection(item)}
+                    className="text-left px-4 py-2 text-gray-700 hover:text-[#334EA6] hover:bg-gray-50 rounded-lg transition-colors font-medium"
+                  >
+                    {translations.nav[item]}
+                  </button>
+                ))}
+
+                <div className="border-t border-gray-200 my-2"></div>
+
+                <div className="px-4 py-2">
+                  <p className="text-sm font-semibold text-gray-500 mb-3">Connect With Us</p>
+                  <div className="flex flex-col gap-2">
+                    <a
+                      href="https://linkedin.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
+                    >
+                      <Linkedin size={20} className="text-[#0077B5]" />
+                      <span className="text-gray-700">LinkedIn</span>
+                    </a>
+                    <a
+                      href="https://instagram.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
+                    >
+                      <Instagram size={20} className="text-[#E4405F]" />
+                      <span className="text-gray-700">Instagram</span>
+                    </a>
+                    <a
+                      href="https://twitter.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
+                    >
+                      <Twitter size={20} className="text-[#1DA1F2]" />
+                      <span className="text-gray-700">X (Twitter)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.nav>
   );
