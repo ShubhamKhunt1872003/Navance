@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Linkedin, Instagram, Twitter } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Linkedin, Instagram, Twitter, Share2 } from 'lucide-react';
 
 interface NavbarProps {
   translations: any;
@@ -8,6 +8,7 @@ interface NavbarProps {
 
 export const Navbar = ({ translations }: NavbarProps) => {
   const [scrolled, setScrolled] = useState(false);
+  const [showSocial, setShowSocial] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,31 +52,56 @@ export const Navbar = ({ translations }: NavbarProps) => {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+          <div className="relative">
+            <button
+              onClick={() => setShowSocial(!showSocial)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white font-medium hover:shadow-lg transition-all duration-300"
             >
-              <Linkedin size={20} className="text-gray-700" />
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
-            >
-              <Instagram size={20} className="text-gray-700" />
-            </a>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
-            >
-              <Twitter size={20} className="text-gray-700" />
-            </a>
+              <Share2 size={20} />
+              <span>Connect</span>
+            </button>
+
+            <AnimatePresence>
+              {showSocial && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="absolute right-0 mt-2 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden min-w-[180px]"
+                >
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 transition-colors"
+                    onClick={() => setShowSocial(false)}
+                  >
+                    <Linkedin size={20} className="text-[#0077B5]" />
+                    <span className="text-gray-700">LinkedIn</span>
+                  </a>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 transition-colors"
+                    onClick={() => setShowSocial(false)}
+                  >
+                    <Instagram size={20} className="text-[#E4405F]" />
+                    <span className="text-gray-700">Instagram</span>
+                  </a>
+                  <a
+                    href="https://twitter.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 transition-colors"
+                    onClick={() => setShowSocial(false)}
+                  >
+                    <Twitter size={20} className="text-[#1DA1F2]" />
+                    <span className="text-gray-700">X (Twitter)</span>
+                  </a>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>
