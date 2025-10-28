@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
-import { Heart, Users2, Zap, BookOpen, GraduationCap, Laptop, Lightbulb, Users, Globe } from 'lucide-react';
+import { Heart, Users2, Zap } from 'lucide-react';
 
 interface VisionSectionProps {
   translations: any;
@@ -23,17 +23,6 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
     { Icon: Heart, label: 'Empathy', description: 'Understanding human needs' },
     { Icon: Users2, label: 'Inclusion', description: 'Building for everyone' },
     { Icon: Zap, label: 'Progress', description: 'Driving innovation forward' }
-  ];
-
-  const orbitingIcons = [
-    { Icon: BookOpen, angle: 0 },
-    { Icon: GraduationCap, angle: 45 },
-    { Icon: Laptop, angle: 90 },
-    { Icon: Lightbulb, angle: 135 },
-    { Icon: Users, angle: 180 },
-    { Icon: Globe, angle: 225 },
-    { Icon: Heart, angle: 270 },
-    { Icon: Zap, angle: 315 },
   ];
 
   return (
@@ -163,127 +152,69 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 0.15, scale: 2 }}
+                  animate={{ opacity: 0.2, scale: 2.5 }}
                   transition={{ duration: 1.2 }}
-                  className="absolute w-[500px] h-[500px] bg-gradient-to-br from-[#334EA6]/30 to-[#00C8FF]/30 rounded-full blur-3xl"
+                  className="absolute w-[600px] h-[600px] bg-gradient-to-br from-[#334EA6]/40 to-[#00C8FF]/40 rounded-full blur-3xl"
                 />
-
                 <motion.div
                   animate={{
                     rotate: [0, 360],
                   }}
                   transition={{
-                    duration: 20,
+                    duration: 8,
                     repeat: Infinity,
                     ease: "linear"
                   }}
-                  className="absolute"
+                  className="absolute w-[500px] h-[500px]"
                 >
-                  {orbitingIcons.map(({ Icon, angle }, i) => {
-                    const radius = 180;
-                    const radian = (angle * Math.PI) / 180;
-                    const x = Math.cos(radian) * radius;
-                    const y = Math.sin(radian) * radius;
-
-                    return (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0 }}
-                        animate={{
-                          opacity: [0.4, 0.7, 0.4],
-                          scale: [1, 1.2, 1],
-                        }}
-                        transition={{
-                          opacity: {
-                            duration: 3,
-                            repeat: Infinity,
-                            delay: i * 0.25,
-                          },
-                          scale: {
-                            duration: 3,
-                            repeat: Infinity,
-                            delay: i * 0.25,
-                          }
-                        }}
-                        className="absolute"
-                        style={{
-                          left: '50%',
-                          top: '50%',
-                          transform: `translate(${x}px, ${y}px) translate(-50%, -50%)`,
-                        }}
-                      >
-                        <motion.div
-                          animate={{
-                            rotate: [0, -360],
-                          }}
-                          transition={{
-                            duration: 20,
-                            repeat: Infinity,
-                            ease: "linear"
-                          }}
-                          className="p-3 rounded-xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF] shadow-lg"
-                        >
-                          <Icon size={28} className="text-white" />
-                        </motion.div>
-                      </motion.div>
-                    );
-                  })}
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.3, 1],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <div className="absolute top-0 left-1/2 w-4 h-4 bg-[#334EA6] rounded-full -translate-x-1/2 shadow-lg" />
+                    <div className="absolute bottom-0 left-1/2 w-4 h-4 bg-[#00C8FF] rounded-full -translate-x-1/2 shadow-lg" />
+                    <div className="absolute left-0 top-1/2 w-4 h-4 bg-[#334EA6] rounded-full -translate-y-1/2 shadow-lg" />
+                    <div className="absolute right-0 top-1/2 w-4 h-4 bg-[#00C8FF] rounded-full -translate-y-1/2 shadow-lg" />
+                  </motion.div>
                 </motion.div>
-
                 <motion.div
                   animate={{
                     rotate: [0, -360],
                   }}
                   transition={{
-                    duration: 25,
+                    duration: 12,
                     repeat: Infinity,
                     ease: "linear"
                   }}
-                  className="absolute"
+                  className="absolute w-[400px] h-[400px]"
                 >
-                  {values.map(({ Icon }, i) => {
-                    const radius = 110;
-                    const angle = (i * 360) / values.length;
-                    const radian = (angle * Math.PI) / 180;
-                    const x = Math.cos(radian) * radius;
-                    const y = Math.sin(radian) * radius;
-
-                    return (
-                      <motion.div
-                        key={i}
-                        animate={{
-                          scale: [1, 1.3, 1],
-                        }}
-                        transition={{
-                          duration: 2.5,
-                          repeat: Infinity,
-                          delay: i * 0.4,
-                        }}
-                        className="absolute"
-                        style={{
-                          left: '50%',
-                          top: '50%',
-                          transform: `translate(${x}px, ${y}px) translate(-50%, -50%)`,
-                        }}
-                      >
-                        <motion.div
-                          animate={{
-                            rotate: [0, 360],
-                          }}
-                          transition={{
-                            duration: 25,
-                            repeat: Infinity,
-                            ease: "linear"
-                          }}
-                          className="p-2.5 rounded-lg bg-white shadow-md border-2 border-[#334EA6]"
-                        >
-                          <Icon size={24} className="text-[#334EA6]" />
-                        </motion.div>
-                      </motion.div>
-                    );
-                  })}
+                  {[...Array(8)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      animate={{
+                        scale: [1, 1.5, 1],
+                        opacity: [0.3, 0.7, 0.3],
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        delay: i * 0.3,
+                      }}
+                      className="absolute w-2 h-2 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] rounded-full"
+                      style={{
+                        top: '50%',
+                        left: '50%',
+                        transform: `rotate(${i * 45}deg) translateX(200px) translateY(-50%)`,
+                      }}
+                    />
+                  ))}
                 </motion.div>
-
                 <motion.div
                   animate={{
                     scale: [1, 1.05, 1],
@@ -293,7 +224,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="relative z-10 text-6xl lg:text-7xl xl:text-8xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent"
+                  className="relative z-10 text-6xl lg:text-8xl xl:text-9xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent"
                 >
                   NAVANCE
                 </motion.div>
