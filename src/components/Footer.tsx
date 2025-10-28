@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
 
 interface FooterProps {
   translations: any;
@@ -21,13 +22,47 @@ export const Footer = ({ translations }: FooterProps) => {
                 Navance
               </span>
             </div>
-            <p className="text-gray-400 text-sm text-center md:text-left">
+            <p className="text-gray-400 text-sm text-center md:text-left mb-6">
               {translations.footer.note}
             </p>
+            <div className="flex gap-4">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-[#334EA6] hover:to-[#00C8FF] transition-all duration-300"
+              >
+                <Facebook size={20} />
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-[#334EA6] hover:to-[#00C8FF] transition-all duration-300"
+              >
+                <Twitter size={20} />
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-[#334EA6] hover:to-[#00C8FF] transition-all duration-300"
+              >
+                <Linkedin size={20} />
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-[#334EA6] hover:to-[#00C8FF] transition-all duration-300"
+              >
+                <Instagram size={20} />
+              </a>
+            </div>
           </div>
 
           <div className="flex flex-col items-center md:items-end">
-            <div className="flex flex-wrap gap-4 justify-center md:justify-end">
+            <div className="flex flex-col gap-3 items-center md:items-end">
               {['home', 'goal', 'vision', 'about', 'contact', 'blog'].map((item) => (
                 <button
                   key={item}
