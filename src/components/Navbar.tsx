@@ -33,7 +33,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection('home')}>
             <img src="/NAVANCE (2).png" alt="Navance Logo" className="h-12 w-12 object-contain" />
-            <span className="text-2xl font-bold text-[#334EA6]">
+            <span className="text-2xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">
               Navance
             </span>
           </div>
@@ -49,6 +49,8 @@ export const Navbar = ({ translations }: NavbarProps) => {
               </button>
             ))}
           </div>
+
+          <div className="w-24"></div>
         </div>
       </div>
     </motion.nav>
