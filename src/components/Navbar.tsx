@@ -1,16 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Globe } from 'lucide-react';
+import { Linkedin, Instagram, Twitter } from 'lucide-react';
 
 interface NavbarProps {
   translations: any;
-  currentLanguage?: string;
-  onLanguageChange?: (lang: string) => void;
 }
 
-export const Navbar = ({ translations, currentLanguage = 'en', onLanguageChange }: NavbarProps) => {
+export const Navbar = ({ translations }: NavbarProps) => {
   const [scrolled, setScrolled] = useState(false);
-  const [showLanguages, setShowLanguages] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,43 +51,31 @@ export const Navbar = ({ translations, currentLanguage = 'en', onLanguageChange 
             ))}
           </div>
 
-          <div className="relative">
-            <button
-              onClick={() => setShowLanguages(!showLanguages)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white font-medium hover:shadow-lg transition-all duration-300"
+          <div className="flex items-center gap-3">
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
             >
-              <Globe size={20} />
-              <span className="uppercase">{currentLanguage}</span>
-            </button>
-
-            {showLanguages && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="absolute right-0 mt-2 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden min-w-[120px]"
-              >
-                <button
-                  onClick={() => {
-                    onLanguageChange?.('en');
-                    setShowLanguages(false);
-                  }}
-                  className="w-full px-4 py-2 text-left hover:bg-gray-100 transition-colors flex items-center gap-2"
-                >
-                  <span>🇬🇧</span>
-                  <span>English</span>
-                </button>
-                <button
-                  onClick={() => {
-                    onLanguageChange?.('de');
-                    setShowLanguages(false);
-                  }}
-                  className="w-full px-4 py-2 text-left hover:bg-gray-100 transition-colors flex items-center gap-2"
-                >
-                  <span>🇩🇪</span>
-                  <span>Deutsch</span>
-                </button>
-              </motion.div>
-            )}
+              <Linkedin size={20} className="text-gray-700" />
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+            >
+              <Instagram size={20} className="text-gray-700" />
+            </a>
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+            >
+              <Twitter size={20} className="text-gray-700" />
+            </a>
           </div>
         </div>
       </div>
