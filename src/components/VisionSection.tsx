@@ -54,12 +54,12 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
         />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
           <h2 className="text-5xl font-bold text-gray-900 mb-3">
             {translations.vision.title}
@@ -72,7 +72,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
           </p>
         </motion.div>
 
-        <div className="relative h-64 flex items-center justify-center">
+        <div className="relative min-h-[400px] flex items-center justify-center">
           <AnimatePresence mode="wait">
             {showCards ? (
               <motion.div
@@ -81,7 +81,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.6 }}
-                className="grid grid-cols-3 gap-8"
+                className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               >
                 {values.map((value, index) => (
                   <motion.div
@@ -91,14 +91,14 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                     transition={{ delay: index * 0.2 }}
                     className="relative group"
                   >
-                    <div className="relative h-full p-6 rounded-3xl border-2 border-gray-200 bg-white shadow-lg">
-                      <div className="inline-flex p-3 rounded-2xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF] mb-3 shadow-lg">
-                        <value.Icon size={28} className="text-white" />
+                    <div className="relative h-full p-8 rounded-3xl border-2 border-gray-200 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                      <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF] mb-4 shadow-lg">
+                        <value.Icon size={32} className="text-white" />
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-3">
                         {value.label}
                       </h3>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-base text-gray-600">
                         {value.description}
                       </p>
                     </div>
