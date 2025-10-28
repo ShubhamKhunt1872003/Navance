@@ -12,9 +12,9 @@ export const Footer = ({ translations }: FooterProps) => {
   };
 
   return (
-    <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-16">
+    <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-8">
           {/* Company Info */}
           <div className="flex flex-col">
             <div className="flex items-center gap-3 mb-4">
@@ -114,7 +114,7 @@ export const Footer = ({ translations }: FooterProps) => {
           </div>
         </div>
 
-        <div className="border-t border-gray-700 pt-6 text-center">
+        <div className="border-t border-gray-700 pt-4 text-center">
           <p className="text-gray-400 text-sm">
             © {new Date().getFullYear()} Navance. All rights reserved.
           </p>
