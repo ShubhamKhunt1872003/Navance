@@ -1,47 +1,47 @@
 [
   {
-    "name": "John Doe",
-    "photo": "/founders/john.jpg",
-    "role": "Co-Founder & CEO",
-    "skills": ["Leadership", "Backend Development", "Cloud Architecture"],
-    "linkedin": "https://linkedin.com/in/johndoe",
-    "email": "john@navance.com",
-    "github": "https://github.com/johndoe"
+    "name": "Shubham Khunt",
+    "photo": "/founders/shubham.jpg",
+    "role": "Navian Lead — Vision & Strategy",
+    "skills": ["Leadership", "Full Stack Development", "Cloud Architecture", "DevOps"],
+    "linkedin": "http://www.linkedin.com/in/shubham-khunt",
+    "email": "khuntshubham848@gmail.com",
+    "github": "https://github.com/ShubhamKhunt1872003"
   },
   {
-    "name": "Emma Schmidt",
-    "photo": "/founders/emma.jpg",
-    "role": "Co-Founder & CTO",
-    "skills": ["UI/UX Design", "Frontend Engineering", "Brand Strategy"],
-    "linkedin": "https://linkedin.com/in/emmasschmidt",
-    "email": "emma@navance.com",
-    "github": "https://github.com/emmasschmidt"
+    "name": "Nishit Satodiya",
+    "photo": "/founders/nishit.jpg",
+    "role": "Navian Lead — Experience & Innovation",
+    "skills": ["UI/UX Design", "Frontend Engineering", "Brand Strategy", "Social Media Management"],
+    "linkedin": "⁠https://www.linkedin.com/in/nishit-satodiya-741075209/",
+    "email": "satodiyanishit02@gmail.com",
+    "github": "https://github.com/satodiyanishit"
   },
   {
-    "name": "Lucas Weber",
-    "photo": "/founders/lucas.jpg",
-    "role": "Co-Founder & Chief AI Officer",
-    "skills": ["AI Engineering", "Data Science", "Automation"],
-    "linkedin": "https://linkedin.com/in/lucasweber",
-    "email": "lucas@navance.com",
-    "github": "https://github.com/lucasweber"
+    "name": "Brijesh Savaliya",
+    "photo": "/founders/brijesh.jpg",
+    "role": "Navian Lead — Intelligence & Automation",
+    "skills": ["Full Stack Development", "Data Science", "Automation", "DevOps"],
+    "linkedin": "http://www.linkedin.com/in/brijesh-savaliya1",
+    "email": "brijeshsavaliya2024@gmail.com",
+    "github": "hhttps://github.com/Brijesh20112002"
   },
   {
-    "name": "Sophie Müller",
-    "photo": "/founders/sophie.jpg",
-    "role": "Co-Founder & CPO",
-    "skills": ["Project Management", "Research", "Product Design"],
-    "linkedin": "https://linkedin.com/in/sophiemueller",
-    "email": "sophie@navance.com",
-    "github": "https://github.com/sophiemueller"
+    "name": "Khushi Zope",
+    "photo": "/founders/khushi.jpg",
+    "role": "Navian Lead — Product & Collaboration",
+    "skills": ["Project Management", "Full Stack Development", "Product Design", "Software Testing"],
+    "linkedin": "https://www.linkedin.com/in/khushi-zope-066481199/",
+    "email": "khushizope15@gmail.com",
+    "github": "https://github.com/khushizope"
   },
   {
-    "name": "Markus Klein",
-    "photo": "/founders/markus.jpg",
-    "role": "Co-Founder & CTO",
-    "skills": ["DevOps", "Security", "System Architecture"],
-    "linkedin": "https://linkedin.com/in/markusklein",
-    "email": "markus@navance.com",
-    "github": "https://github.com/markusklein"
+    "name": "Priyanka Jadhav",
+    "photo": "/founders/priyanka.jpg",
+    "role": "Navian Lead — Systems & Security",
+    "skills": ["Scrum Master", "Security", "System Architecture", "Quality Assurance"],
+    "linkedin": "http://www.linkedin.com/in/priyanka-jadhav-b37440336",
+    "email": "piyujadhav231@gmail.com",
+    "github": "https://github.com/PihuJadhav231"
   }
 ]

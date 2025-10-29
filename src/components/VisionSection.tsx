@@ -59,7 +59,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          className="text-center mb-8"
         >
           <h2 className="text-5xl font-bold text-gray-900 mb-3">
             {translations.vision.title}

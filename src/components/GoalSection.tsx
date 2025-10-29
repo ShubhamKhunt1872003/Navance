@@ -78,7 +78,7 @@ export const GoalSection = ({ translations }: GoalSectionProps) => {
             {translations.goal.subtitle}
           </p>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            We craft intelligent platforms that bring learners, educators, and innovators closer together through harmony between people, purpose, and progress.
+            {translations.goal.description}
           </p>
         </motion.div>
 

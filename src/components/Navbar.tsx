@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Linkedin, Instagram, Twitter, Share2, Menu, X } from 'lucide-react';
+import navanceLogo from '../assets/navance.png';
 
 interface NavbarProps {
   translations: any;
@@ -15,6 +16,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+    console.log("navanceLogo:", navanceLogo);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -36,7 +38,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection('home')}>
-            <img src="/NAVANCE (2).png" alt="Navance Logo" className="h-12 w-12 object-contain" />
+            <img src={navanceLogo} alt="Navance Logo" className="h-12 w-12 object-contain" />
             <span className="text-2xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">
               Navance
             </span>

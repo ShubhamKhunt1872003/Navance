@@ -10,32 +10,31 @@ export const translations = {
     },
     hero: {
       headline: 'New Thinking. New Technology. New Identity.',
-      subtext: 'Where innovation meets purpose. Navance represents the power of new beginnings — blending deep-rooted values with visionary technology to create meaningful digital experiences. From education to automation, we design pathways that connect people, knowledge, and opportunity.',
-      tagline: 'Creating tomorrow — with heart, with vision, with Navance.',
+      subtext: 'Where innovation meets purpose, Navance blends values with technology to shape digital experiences from education to automation.',
+      tagline: 'Creating tomorrow with heart, with vision, with Navance.',
       exploreBtn: 'Explore Our Vision'
     },
     goal: {
       title: 'Our Goal',
       subtitle: 'Building Bridges of Knowledge',
-      description: 'At Navance, our goal is to simplify the complex. We craft intelligent platforms that bring learners, educators, and innovators closer together. Our focus goes beyond technology — it\'s about creating harmony between people, purpose, and progress.',
-      highlight: 'We aim to redefine how knowledge travels — fluid, borderless, and full of possibilities.'
+      description: 'We craft thoughtful digital platforms that connect learners, educators, and innovators and bridging gaps across learning, AI, and smart technology.',
     },
     vision: {
       title: 'Our Vision',
       subtitle: 'Innovation with Integrity',
-      description: 'We envision a digital world where technology serves humanity — not the other way around. Our vision is to create systems that learn, adapt, and empower — platforms that reflect empathy, inclusion, and progress.',
+      description: 'We envision a digital world where technology serves humanity and empowers learners, educators, and innovators. Our vision is to create platforms that learn, adapt, and grow, reflecting empathy, inclusion, and meaningful progress.',
       belief: 'Every product we build carries a piece of our belief: that true innovation begins with good intent and ends with shared growth.',
       quote: 'Technology that connects minds, not just machines.'
     },
     philosophy: {
       title: 'The Navian Ethos',
-      description: 'Every Navian — every creator in our team — embodies the balance between tradition and transformation. We carry our values forward as we explore new frontiers of technology, AI, and digital ecosystems.',
+      description: 'Every Navian, every creator in our team, embodies the balance between tradition and transformation. Guided by Dharma, Karma, and Vidya. We carry our values forward as we explore new frontiers of technology, AI, and digital ecosystems.',
       closing: 'For us, progress means evolution with empathy, and innovation with intention.'
     },
     about: {
       title: 'Our Co-Founders',
       subtitle: 'The Minds Behind Navance',
-      description: 'Five individuals. One shared spirit. A team that believes creation begins at the roots — and innovation blossoms through collaboration.',
+      description: 'Five individuals. One shared spirit. A team that believes creation begins at the roots and innovation blossoms through collaboration.',
       tagline: 'Rooted in values, driven by innovation, united by purpose.'
     },
     contact: {
@@ -55,7 +54,7 @@ export const translations = {
     },
     footer: {
       note: 'Crafted with care, built on trust, and powered by innovation.',
-      copyright: '© 2025 Navance — A team of creators redefining the digital tomorrow.'
+      copyright: '© 2025 Navance - A team of creators redefining the digital tomorrow.'
     }
   }
 };

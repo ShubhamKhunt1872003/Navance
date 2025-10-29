@@ -19,28 +19,35 @@ export const ContactSection = ({ translations }: ContactSectionProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
+    const params = new URLSearchParams();
+    Object.entries(formData).forEach(([key, value]) => {
+      if (value !== null && value !== undefined) {
+        params.append(key, String(value));
+      }
+    });
     try {
-      await emailjs.send(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          message: formData.message,
+      const res = await fetch("https://script.google.com/macros/s/AKfycbyQDkTxmsLsjz23wmJWHXOdpfJ0o8UjXb8RxBHEz5boEjJWNOb4dJS8bd79-YEmXysxNA/exec", {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
-        'YOUR_PUBLIC_KEY'
-      );
+        body: params,
+      });
 
-      setStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setStatus('idle'), 5000);
-    } catch (error) {
-      console.error('EmailJS Error:', error);
-      setStatus('error');
-      setTimeout(() => setStatus('idle'), 5000);
+      const result = await res.json();
+      if (result.success) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
     } finally {
       setIsSubmitting(false);
+      setTimeout(() => setStatus("idle"), 5000);
     }
   };
 

@@ -178,7 +178,7 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-base md:text-lg text-gray-600 mb-6 max-w-2xl mx-auto leading-relaxed"
         >
-          Blending deep-rooted values with visionary technology to create meaningful digital experiences that connect people, knowledge, and opportunity.
+          {translations.hero.subtext}
         </motion.p>
 
         <motion.p

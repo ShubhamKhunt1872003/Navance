@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Facebook, Twitter, Linkedin, Instagram, MapPin, Mail, Phone } from 'lucide-react';
+import navanceLogo from '../assets/navance.png';
 
 interface FooterProps {
   translations: any;
@@ -18,7 +19,7 @@ export const Footer = ({ translations }: FooterProps) => {
           {/* Company Info */}
           <div className="flex flex-col">
             <div className="flex items-center gap-3 mb-4">
-              <img src="/NAVANCE (2).png" alt="Navance Logo" className="h-10 w-10 object-contain" />
+              <img src={navanceLogo} alt="Navance Logo" className="h-10 w-10 object-contain" />
               <span className="text-2xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">
                 Navance
               </span>
@@ -100,15 +101,15 @@ export const Footer = ({ translations }: FooterProps) => {
             <div className="flex flex-col gap-3">
               <div className="flex items-start gap-3 text-gray-400 text-sm">
                 <MapPin size={18} className="mt-1 flex-shrink-0" />
-                <span>123 Business Street<br />Berlin, Germany<br />10115</span>
+                <span>8-Gustav Freytag Street<br />Chemnitz, Germany<br />09111</span>
               </div>
               <div className="flex items-center gap-3 text-gray-400 text-sm">
                 <Mail size={18} className="flex-shrink-0" />
-                <span>info@navance.com</span>
+                <span>navance.team@gmail.com</span>
               </div>
               <div className="flex items-center gap-3 text-gray-400 text-sm">
                 <Phone size={18} className="flex-shrink-0" />
-                <span>+49 30 1234567</span>
+                <span>+49 15510 343546</span>
               </div>
             </div>
           </div>
