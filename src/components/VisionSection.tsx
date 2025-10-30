@@ -72,7 +72,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
           </p>
         </motion.div>
 
-        <div className="relative h-[950px] sm:h-[650px] md:h-[400px] lg:h-[350px] flex items-center justify-center">
+        <div className="relative h-[750px] sm:h-[650px] md:h-[550px] lg:h-[350px] flex items-center justify-center">
           <AnimatePresence mode="wait">
             {showCards ? (
               <motion.div
