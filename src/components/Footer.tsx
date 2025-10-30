@@ -105,7 +105,7 @@ export const Footer = ({ translations }: FooterProps) => {
               </div>
               <div className="flex items-center gap-3 text-gray-400 text-sm">
                 <Mail size={18} className="flex-shrink-0" />
-                <span>navance.team@gmail.com</span>
+                <span className="break-all">navance.team@gmail.com</span>
               </div>
               <div className="flex items-center gap-3 text-gray-400 text-sm">
                 <Phone size={18} className="flex-shrink-0" />

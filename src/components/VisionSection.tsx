@@ -72,7 +72,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
           </p>
         </motion.div>
 
-        <div className="relative h-[500px] md:h-[400px] flex items-center justify-center">
+        <div className="relative h-auto md:h-[400px] flex items-center justify-center">
           <AnimatePresence mode="wait">
             {showCards ? (
               <motion.div
@@ -81,7 +81,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.6 }}
-                className="absolute inset-0 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               >
                 {values.map((value, index) => (
                   <motion.div
