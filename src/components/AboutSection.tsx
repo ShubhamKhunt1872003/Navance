@@ -142,8 +142,12 @@ export const AboutSection = ({ translations }: AboutSectionProps) => {
               >
                 <div className="relative bg-white rounded-2xl p-8 shadow-lg border border-gray-200 hover:border-[#334EA6] hover:shadow-xl transition-all duration-300 h-full">
                   <div className="flex flex-col items-center">
-                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] flex items-center justify-center mb-4 shadow-md group-hover:shadow-lg transition-shadow duration-300">
-                      <User size={48} className="text-white" />
+                    <div className="w-24 h-24 rounded-full overflow-hidden bg-gradient-to-br from-[#334EA6] to-[#00C8FF] flex items-center justify-center mb-4 shadow-md group-hover:shadow-lg transition-shadow duration-300">
+                      <img
+                        src={founder.photo}
+                        alt={founder.name}
+                        className="w-full h-full object-cover rounded-full"
+                      />
                     </div>
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">{founder.name}</h3>
                     <p className="text-sm text-[#334EA6] font-semibold mb-4">{founder.role}</p>
