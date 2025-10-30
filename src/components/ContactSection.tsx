@@ -19,22 +19,27 @@ export const ContactSection = ({ translations }: ContactSectionProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    const params = new URLSearchParams();
-    Object.entries(formData).forEach(([key, value]) => {
-      if (value !== null && value !== undefined) {
-        params.append(key, String(value));
-      }
-    });
+
     try {
-      const res = await fetch("https://script.google.com/macros/s/AKfycbyQDkTxmsLsjz23wmJWHXOdpfJ0o8UjXb8RxBHEz5boEjJWNOb4dJS8bd79-YEmXysxNA/exec", {
+      const formData2 = {
+        ...formData,
+        submittedAt: new Date().toISOString(),
+      };
+      const fd = new FormData();
+      Object.entries(formData2).forEach(([k, v]) => {
+        if (Array.isArray(v)) {
+          fd.append(k, JSON.stringify(v));
+        } else {
+          fd.append(k, String(v ?? ''));
+        }
+      });
+      const res = await fetch("https://script.google.com/macros/s/AKfycbxb1Kw7KI0_z8iTHSAjjJZLguz0FbKHCvgxgKqGSiJyn4VhTfuQTHT21epUnAgQAbsG/exec", {
         method: "POST",
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: params,
+        body: fd,
       });
 
       const result = await res.json();
+
       if (result.success) {
         setStatus("success");
         setFormData({ name: "", email: "", message: "" });
@@ -43,7 +48,7 @@ export const ContactSection = ({ translations }: ContactSectionProps) => {
       }
 
     } catch (err) {
-      console.error(err);
+      console.error('Submission error:', err);
       setStatus("error");
     } finally {
       setIsSubmitting(false);
