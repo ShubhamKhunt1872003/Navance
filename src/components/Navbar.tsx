@@ -21,9 +21,11 @@ export const Navbar = ({ translations }: NavbarProps) => {
   }, []);
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: 'smooth' });
     setShowMobileMenu(false);
+    setTimeout(() => {
+      const element = document.getElementById(id);
+      element?.scrollIntoView({ behavior: 'smooth' });
+    }, 300);
   };
 
   return (
