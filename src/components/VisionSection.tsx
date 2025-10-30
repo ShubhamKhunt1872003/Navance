@@ -72,7 +72,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
           </p>
         </motion.div>
 
-        <div className="relative min-h-[400px] flex items-center justify-center">
+        <div className="relative h-[500px] md:h-[400px] flex items-center justify-center">
           <AnimatePresence mode="wait">
             {showCards ? (
               <motion.div
@@ -81,7 +81,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.6 }}
-                className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                className="absolute inset-0 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               >
                 {values.map((value, index) => (
                   <motion.div
@@ -112,7 +112,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6 }}
-                className="relative flex items-center justify-center"
+                className="absolute inset-0 flex items-center justify-center"
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 0 }}
@@ -145,7 +145,7 @@ export const VisionSection = ({ translations }: VisionSectionProps) => {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="relative z-10 text-7xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent"
+                  className="relative z-10 text-5xl md:text-7xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent"
                 >
                   NAVANCE
                 </motion.div>
