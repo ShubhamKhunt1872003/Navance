@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Send, CheckCircle, XCircle } from 'lucide-react';
-import emailjs from '@emailjs/browser';
 
 interface ContactSectionProps {
   translations: any;

@@ -1,7 +1,5 @@
 import { motion } from 'framer-motion';
 import { Facebook, Twitter, Linkedin, Instagram, MapPin, Mail, Phone } from 'lucide-react';
-import navanceLogo from '../assets/navance.png';
-
 interface FooterProps {
   translations: any;
 }
@@ -19,7 +17,7 @@ export const Footer = ({ translations }: FooterProps) => {
           {/* Company Info */}
           <div className="flex flex-col">
             <div className="flex items-center gap-3 mb-4">
-              <img src={navanceLogo} alt="Navance Logo" className="h-10 w-10 object-contain" />
+              <img src="/assets/navance.png" alt="Navance Logo" className="h-10 w-10 object-contain" />
               <span className="text-2xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">
                 Navance
               </span>

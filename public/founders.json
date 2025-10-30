@@ -1,7 +1,7 @@
 [
   {
     "name": "Shubham Khunt",
-    "photo": "../src/assets/founders/shubham.png",
+    "photo": "/assets/founders/shubham.png",
     "role": "Navian Lead — Vision & Strategy",
     "skills": ["Leadership", "Full Stack Development", "Cloud Architecture", "DevOps"],
     "linkedin": "http://www.linkedin.com/in/shubham-khunt",
@@ -10,7 +10,7 @@
   },
   {
     "name": "Nishit Satodiya",
-    "photo": "../src/assets/founders/nishit.png",
+    "photo": "/assets/founders/nishit.png",
     "role": "Navian Lead — Experience & Innovation",
     "skills": ["UI/UX Design", "Frontend Engineering", "Brand Strategy", "Social Media Management"],
     "linkedin": "⁠https://www.linkedin.com/in/nishit-satodiya-741075209/",
@@ -19,7 +19,7 @@
   },
   {
     "name": "Brijesh Savaliya",
-    "photo": "../src/assets/founders/brijesh.png",
+    "photo": "/assets/founders/brijesh.png",
     "role": "Navian Lead — Intelligence & Automation",
     "skills": ["Full Stack Development", "Security", "Automation", "DevOps"],
     "linkedin": "http://www.linkedin.com/in/brijesh-savaliya1",
@@ -28,7 +28,7 @@
   },
   {
     "name": "Khushi Zope",
-    "photo": "../src/assets/founders/khushi.jpg",
+    "photo": "/assets/founders/khushi.jpg",
     "role": "Navian Lead — Product & Collaboration",
     "skills": ["Project Management", "Full Stack Development", "Product Design", "Software Testing"],
     "linkedin": "https://www.linkedin.com/in/khushi-zope-066481199/",
@@ -37,7 +37,7 @@
   },
   {
     "name": "Priyanka Jadhav",
-    "photo": "../src/assets/founders/priyanka.jpg",
+    "photo": "/assets/founders/priyanka.jpg",
     "role": "Navian Lead — Systems & Security",
     "skills": ["Scrum Master", "Data Science", "System Architecture", "Quality Assurance"],
     "linkedin": "http://www.linkedin.com/in/priyanka-jadhav-b37440336",
