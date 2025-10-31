@@ -27,7 +27,7 @@ export const Footer = ({ translations }: FooterProps) => {
             </p>
             <div className="flex gap-3">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/profile.php?id=61583292081281"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-[#334EA6] hover:to-[#00C8FF] transition-all duration-300"
@@ -35,7 +35,7 @@ export const Footer = ({ translations }: FooterProps) => {
                 <Facebook size={18} />
               </a>
               <a
-                href="https://twitter.com"
+                href="https://x.com/TeamNavance"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-[#334EA6] hover:to-[#00C8FF] transition-all duration-300"
@@ -43,7 +43,7 @@ export const Footer = ({ translations }: FooterProps) => {
                 <Twitter size={18} />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/navance/posts/?feedView=all"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-[#334EA6] hover:to-[#00C8FF] transition-all duration-300"
@@ -51,7 +51,7 @@ export const Footer = ({ translations }: FooterProps) => {
                 <Linkedin size={18} />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/navance.de/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-[#334EA6] hover:to-[#00C8FF] transition-all duration-300"
@@ -99,7 +99,7 @@ export const Footer = ({ translations }: FooterProps) => {
             <div className="flex flex-col gap-3">
               <div className="flex items-start gap-3 text-gray-400 text-sm">
                 <MapPin size={18} className="mt-1 flex-shrink-0" />
-                <span>8-Gustav Freytag Street<br />Chemnitz, Germany<br />09111</span>
+                <span>Chemnitz, Germany<br />09111</span>
               </div>
               <div className="flex items-center gap-3 text-gray-400 text-sm">
                 <Mail size={18} className="flex-shrink-0" />

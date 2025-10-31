@@ -75,7 +75,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
                   className="absolute right-0 mt-2 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden min-w-[180px]"
                 >
                   <a
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/company/navance/posts/?feedView=all"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 transition-colors"
@@ -85,7 +85,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
                     <span className="text-gray-700">LinkedIn</span>
                   </a>
                   <a
-                    href="https://instagram.com"
+                    href="https://www.instagram.com/navance.de/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 transition-colors"
@@ -95,7 +95,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
                     <span className="text-gray-700">Instagram</span>
                   </a>
                   <a
-                    href="https://twitter.com"
+                    href="https://x.com/TeamNavance"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 transition-colors"
@@ -157,7 +157,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
                       >
                         <div className="flex flex-col gap-2">
                           <a
-                            href="https://linkedin.com"
+                            href="https://www.linkedin.com/company/navance/posts/?feedView=all"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
@@ -166,7 +166,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
                             <span className="text-gray-700">LinkedIn</span>
                           </a>
                           <a
-                            href="https://instagram.com"
+                            href="https://www.facebook.com/profile.php?id=61583292081281"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
@@ -175,7 +175,7 @@ export const Navbar = ({ translations }: NavbarProps) => {
                             <span className="text-gray-700">Instagram</span>
                           </a>
                           <a
-                            href="https://twitter.com"
+                            href="https://x.com/TeamNavance"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
