@@ -1,10 +1,14 @@
-import { motion } from 'framer-motion';
-import { Facebook, Twitter, Linkedin, Instagram, MapPin, Mail, Phone } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Facebook, Twitter, Linkedin, Instagram, MapPin, Mail, Phone, X } from 'lucide-react';
+import { useState } from 'react';
+
 interface FooterProps {
   translations: any;
 }
 
 export const Footer = ({ translations }: FooterProps) => {
+  const [showImpressum, setShowImpressum] = useState(false);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: 'smooth' });
@@ -115,10 +119,92 @@ export const Footer = ({ translations }: FooterProps) => {
 
         <div className="border-t border-gray-700 pt-4 text-center">
           <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} Navance. All rights reserved.
+            © 2025 Navance. Planspiel Web Engineering project, TU Chemnitz
           </p>
+          <button
+            onClick={() => setShowImpressum(true)}
+            className="text-[#00C8FF] hover:text-[#334EA6] transition-colors text-sm mt-2 underline"
+          >
+            Impressum
+          </button>
         </div>
       </div>
+
+      <AnimatePresence>
+        {showImpressum && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowImpressum(false)}
+              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              >
+                <div className="sticky top-0 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white p-6 rounded-t-2xl flex items-center justify-between">
+                  <h2 className="text-2xl font-bold">Impressum</h2>
+                  <button
+                    onClick={() => setShowImpressum(false)}
+                    className="p-2 hover:bg-white/20 rounded-full transition-colors"
+                  >
+                    <X size={24} />
+                  </button>
+                </div>
+
+                <div className="p-6 space-y-6 text-gray-800">
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2 text-[#334EA6]">Website Name:</h3>
+                    <p>Navance</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2 text-[#334EA6]">Project Type:</h3>
+                    <p>Planspiel Web Engineering Project</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2 text-[#334EA6]">Responsible Person:</h3>
+                    <p>Shubham Vinubhai Khunt</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2 text-[#334EA6]">Institution:</h3>
+                    <p>Technical University of Chemnitz</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2 text-[#334EA6]">Address:</h3>
+                    <p>Straße der Nationen 62, 09111 Chemnitz, Germany</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2 text-[#334EA6]">Email:</h3>
+                    <p className="break-all">navance.team@gmail.com</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2 text-[#334EA6]">Disclaimer:</h3>
+                    <p className="leading-relaxed">
+                      This website does not belong to a real company. It was created solely for academic purposes as part of the Planspiel Web Engineering course at the Technical University of Chemnitz. All names, logos, and content are used for educational demonstration only.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2 text-[#334EA6]">Copyright:</h3>
+                    <p>© 2025 Navance. All rights reserved.</p>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </footer>
   );
 };
