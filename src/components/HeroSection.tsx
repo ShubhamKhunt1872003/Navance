@@ -196,7 +196,7 @@ export const HeroSection = ({ translations }: HeroSectionProps) => {
           transition={{ duration: 0.8, delay: 0.8 }}
         >
           <button
-            onClick={() => scrollToSection('goal')}
+            onClick={() => scrollToSection('vision')}
             className="px-6 py-3 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-semibold text-base hover:shadow-2xl transform hover:scale-105 transition-all"
           >
             {translations.hero.exploreBtn}
