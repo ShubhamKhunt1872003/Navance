@@ -38,7 +38,7 @@ export const translations = {
       tagline: 'Rooted in values, driven by innovation, united by purpose.'
     },
     contact: {
-      title: "Let's Connect — Let's Create",
+      title: "Let's Connect - Let's Create",
       description: 'We\'re always open to collaboration, conversation, and creation. Whether you\'re an educator, innovator, or visionary, reach out and let\'s shape something extraordinary together.',
       name: 'Name',
       email: 'Email',
@@ -49,7 +49,7 @@ export const translations = {
     },
     blog: {
       title: 'From Our Thoughts',
-      subtitle: 'Our space for ideas, reflections, and discoveries — coming soon.',
+      subtitle: 'Our space for ideas, reflections, and discoveries - coming soon.',
       comingSoon: 'Because every new thought leads to a new beginning.'
     },
     footer: {
