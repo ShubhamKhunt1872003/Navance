@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Linkedin, Instagram, Twitter, Share2, Menu, X } from 'lucide-react';
+import { Linkedin, Instagram, Twitter, Share2, Menu, X, Facebook } from 'lucide-react';
 
 
 interface NavbarProps {
@@ -104,6 +104,17 @@ export const Navbar = ({ translations }: NavbarProps) => {
                     <Twitter size={20} className="text-[#1DA1F2]" />
                     <span className="text-gray-700">X (Twitter)</span>
                   </a>
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61583292081281"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 transition-colors"
+                    onClick={() => setShowSocial(false)}
+                  >
+                    <Facebook size={20} className="text-[#3054AA]" />
+                    <span className="text-gray-700">Facebook</span>
+                  </a>
+                  
                 </motion.div>
               )}
             </AnimatePresence>
