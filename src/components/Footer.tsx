@@ -103,7 +103,7 @@ export const Footer = ({ translations }: FooterProps) => {
             <div className="flex flex-col gap-3">
               <div className="flex items-start gap-3 text-gray-400 text-sm">
                 <MapPin size={18} className="mt-1 flex-shrink-0" />
-                <span>Chemnitz, Germany<br />09111</span>
+                <span>Straße der Nationen 62, <br />09111 Chemnitz, Germany</span>
               </div>
               <div className="flex items-center gap-3 text-gray-400 text-sm">
                 <Mail size={18} className="flex-shrink-0" />
