@@ -17,31 +17,31 @@ export const NaxusSection = () => {
   ];
 
   return (
-    <section id="nexus" ref={ref} className="relative py-32 overflow-hidden bg-gradient-to-br from-gray-50 via-blue-50/30 to-cyan-50/30">
+    <section id="nexus" ref={ref} className="relative py-32 overflow-hidden bg-gradient-to-br from-gray-900 to-gray-800">
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 90, 0],
+            x: [0, 100, 0],
+            y: [0, -100, 0],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute top-0 left-1/4 w-64 h-64 bg-gradient-to-br from-[#334EA6]/20 to-transparent rounded-full blur-2xl"
+        />
+        <motion.div
+          animate={{
+            x: [0, -100, 0],
+            y: [0, 100, 0],
           }}
           transition={{
             duration: 20,
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-1/4 -left-20 w-96 h-96 bg-gradient-to-br from-[#334EA6]/15 to-[#00C8FF]/10 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.3, 1],
-            rotate: [0, -90, 0],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-          className="absolute bottom-1/4 -right-20 w-96 h-96 bg-gradient-to-tl from-[#00C8FF]/15 to-[#334EA6]/10 rounded-full blur-3xl"
+          className="absolute bottom-0 right-1/4 w-96 h-96 bg-gradient-to-tl from-[#00C8FF]/20 to-transparent rounded-full blur-2xl"
         />
 
         {floatingIcons.map(({ Icon, delay, duration, x, y }, index) => (
@@ -63,7 +63,7 @@ export const NaxusSection = () => {
             className="absolute hidden md:block"
             style={{ left: x, top: y }}
           >
-            <Icon size={36} className="text-[#334EA6]/30" />
+            <Icon size={36} className="text-[#00C8FF]/30" />
           </motion.div>
         ))}
 
@@ -80,7 +80,7 @@ export const NaxusSection = () => {
           }}
           className="absolute left-[8%] top-[30%] hidden lg:block"
         >
-          <svg width="80" height="80" viewBox="0 0 80 80" className="opacity-40">
+          <svg width="80" height="80" viewBox="0 0 80 80" className="opacity-20">
             <rect x="15" y="20" width="50" height="40" rx="5" fill="#334EA6" opacity="0.3" />
             <rect x="20" y="25" width="40" height="8" rx="2" fill="#00C8FF" opacity="0.4" />
             <rect x="20" y="38" width="35" height="6" rx="2" fill="#00C8FF" opacity="0.3" />
@@ -101,7 +101,7 @@ export const NaxusSection = () => {
           }}
           className="absolute right-[10%] bottom-[25%] hidden lg:block"
         >
-          <svg width="90" height="90" viewBox="0 0 90 90" className="opacity-40">
+          <svg width="90" height="90" viewBox="0 0 90 90" className="opacity-20">
             <circle cx="45" cy="45" r="35" fill="#00C8FF" opacity="0.2" />
             <circle cx="45" cy="45" r="25" fill="#334EA6" opacity="0.3" />
             <circle cx="45" cy="45" r="15" fill="#00C8FF" opacity="0.4" />
@@ -121,7 +121,7 @@ export const NaxusSection = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="mb-6"
           >
-            <span className="inline-block px-4 py-2 bg-gradient-to-r from-[#334EA6]/10 to-[#00C8FF]/10 rounded-full text-[#334EA6] font-semibold text-sm border border-[#334EA6]/20">
+            <span className="inline-block px-4 py-2 bg-gradient-to-r from-[#334EA6]/20 to-[#00C8FF]/20 rounded-full text-[#00C8FF] font-semibold text-sm border border-[#00C8FF]/30">
               Our First Product
             </span>
           </motion.div>
@@ -139,7 +139,7 @@ export const NaxusSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-xl text-[#334EA6] font-semibold mb-6"
+            className="text-xl text-[#00C8FF] font-semibold mb-6"
           >
             Simplifying cross-border learning
           </motion.p>
@@ -148,7 +148,7 @@ export const NaxusSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-8"
+            className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8"
           >
             A unified platform that brings together courses, schedules, and notifications from multiple universities into one intelligent system.
           </motion.p>
