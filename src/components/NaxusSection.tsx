@@ -130,7 +130,6 @@ export const NaxusSection = () => {
               <motion.div
                 animate={{
                   y: [0, -20, 0],
-                  rotateY: [0, 5, 0],
                 }}
                 transition={{
                   duration: 6,
@@ -139,43 +138,120 @@ export const NaxusSection = () => {
                 }}
                 className="relative"
               >
-                <div className="relative bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm rounded-2xl p-8 border border-[#334EA6]/30 shadow-2xl">
+                <div className="relative bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-sm rounded-2xl p-6 border border-[#334EA6]/30 shadow-2xl">
                   <div className="absolute inset-0 bg-gradient-to-br from-[#334EA6]/5 to-[#00C8FF]/5 rounded-2xl"></div>
 
-                  <div className="relative space-y-6">
-                    <div className="flex items-center gap-3 mb-6">
-                      <div className="p-3 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-lg">
-                        <Layers className="text-white" size={28} />
+                  <div className="relative space-y-4">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-2">
+                        <motion.div
+                          animate={{
+                            scale: [1, 1.1, 1],
+                            rotate: [0, 180, 360],
+                          }}
+                          transition={{
+                            duration: 3,
+                            repeat: Infinity,
+                            ease: "linear"
+                          }}
+                          className="p-2 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-lg"
+                        >
+                          <Layers className="text-white" size={20} />
+                        </motion.div>
+                        <span className="text-white font-semibold">University Hub</span>
                       </div>
-                      <div className="h-1 flex-1 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] rounded-full"></div>
+                      <div className="flex gap-2">
+                        <motion.div
+                          animate={{ opacity: [1, 0.5, 1] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                          className="w-3 h-3 bg-[#00C8FF] rounded-full"
+                        ></motion.div>
+                        <div className="w-3 h-3 bg-gray-600 rounded-full"></div>
+                        <div className="w-3 h-3 bg-gray-600 rounded-full"></div>
+                      </div>
                     </div>
 
-                    {[0, 1, 2].map((i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
-                        transition={{ duration: 0.5, delay: 0.8 + i * 0.1 }}
-                        className="bg-gradient-to-r from-gray-800/50 to-gray-900/50 rounded-lg p-4 border border-[#334EA6]/20"
-                      >
-                        <div className="flex items-center gap-3">
+                    <div className="grid grid-cols-3 gap-3">
+                      {['MIT', 'Stanford', 'Harvard'].map((uni, i) => (
+                        <motion.div
+                          key={uni}
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                          transition={{ duration: 0.5, delay: 0.8 + i * 0.1 }}
+                          whileHover={{ scale: 1.05 }}
+                          className="bg-gradient-to-br from-gray-700/50 to-gray-800/50 rounded-lg p-3 border border-[#334EA6]/20 text-center"
+                        >
+                          <div className="w-8 h-8 mx-auto mb-2 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-full flex items-center justify-center">
+                            <span className="text-white text-xs font-bold">{uni[0]}</span>
+                          </div>
+                          <span className="text-gray-300 text-xs">{uni}</span>
+                        </motion.div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-3 pt-2">
+                      {[
+                        { title: 'CS 101', time: '09:00 AM', color: '#334EA6' },
+                        { title: 'Physics Lab', time: '02:30 PM', color: '#00C8FF' },
+                        { title: 'Math 201', time: '04:00 PM', color: '#334EA6' },
+                      ].map((course, i) => (
+                        <motion.div
+                          key={i}
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={isInView ? { opacity: 1, x: 0 } : {}}
+                          transition={{ duration: 0.5, delay: 1.0 + i * 0.15 }}
+                          className="bg-gradient-to-r from-gray-800/50 to-gray-900/50 rounded-lg p-3 border border-[#334EA6]/20 flex items-center gap-3"
+                        >
                           <motion.div
                             animate={{
                               scale: [1, 1.2, 1],
-                              opacity: [0.5, 1, 0.5],
+                              boxShadow: [
+                                `0 0 0 0 ${course.color}40`,
+                                `0 0 0 10px ${course.color}00`,
+                                `0 0 0 0 ${course.color}00`,
+                              ],
                             }}
                             transition={{
                               duration: 2,
                               repeat: Infinity,
-                              delay: i * 0.3,
+                              delay: i * 0.5,
                             }}
-                            className="w-3 h-3 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] rounded-full"
+                            className="w-2 h-2 rounded-full"
+                            style={{ backgroundColor: course.color }}
                           ></motion.div>
-                          <div className="flex-1 h-3 bg-gray-700/50 rounded-full"></div>
-                          <div className="w-16 h-3 bg-gray-700/50 rounded-full"></div>
-                        </div>
+                          <div className="flex-1">
+                            <div className="text-white text-sm font-medium">{course.title}</div>
+                            <div className="text-gray-400 text-xs">{course.time}</div>
+                          </div>
+                          <motion.div
+                            animate={{ rotate: [0, 360] }}
+                            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                            className="w-6 h-6 border-2 border-[#00C8FF]/30 border-t-[#00C8FF] rounded-full"
+                          ></motion.div>
+                        </motion.div>
+                      ))}
+                    </div>
+
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : {}}
+                      transition={{ duration: 0.5, delay: 1.5 }}
+                      className="flex items-center justify-between pt-2 border-t border-[#334EA6]/20"
+                    >
+                      <span className="text-gray-400 text-xs">3 notifications</span>
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.1, 1],
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                        }}
+                        className="px-3 py-1 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] rounded-full text-white text-xs font-medium"
+                      >
+                        Synced
                       </motion.div>
-                    ))}
+                    </motion.div>
                   </div>
                 </div>
               </motion.div>
