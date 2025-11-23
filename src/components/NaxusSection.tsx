@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { Brain, Network, LayoutDashboard, ArrowRight, GraduationCap } from 'lucide-react';
+import { Brain, Network, LayoutDashboard, ArrowRight } from 'lucide-react';
 
 export const NaxusSection = () => {
   const ref = useRef(null);
@@ -9,16 +9,28 @@ export const NaxusSection = () => {
   const [activeFeature, setActiveFeature] = useState(0);
 
   const features = [
-    { Icon: Brain, label: 'AI-Powered Course Comparison', description: 'Intelligent matching across universities' },
-    { Icon: Network, label: 'Cross-University Study Management', description: 'Seamless coordination across institutions' },
-    { Icon: LayoutDashboard, label: 'Role-Adaptive Dashboard & Notifications', description: 'Personalized experience for every user' }
+    {
+      Icon: Brain,
+      label: 'AI-Powered Course Comparison',
+      description: 'Leverage advanced algorithms to intelligently match and compare courses across multiple universities, providing data-driven insights for optimal academic planning.'
+    },
+    {
+      Icon: Network,
+      label: 'Cross-University Study Management',
+      description: 'Seamlessly coordinate your academic journey across multiple institutions with unified course tracking, credit management, and schedule synchronization.'
+    },
+    {
+      Icon: LayoutDashboard,
+      label: 'Role-Adaptive Dashboard & Notifications',
+      description: 'Experience a personalized interface that adapts to your role - student, advisor, or administrator - with smart notifications tailored to your needs.'
+    }
   ];
 
   useEffect(() => {
     if (isInView) {
       const interval = setInterval(() => {
         setActiveFeature((prev) => (prev + 1) % features.length);
-      }, 3000);
+      }, 4000);
       return () => clearInterval(interval);
     }
   }, [isInView, features.length]);
@@ -38,170 +50,203 @@ export const NaxusSection = () => {
           }}
           className="absolute top-1/4 right-0 w-96 h-96 bg-gradient-to-br from-[#334EA6]/10 to-transparent rounded-full blur-3xl"
         />
+        <motion.div
+          animate={{
+            scale: [1, 1.3, 1],
+            rotate: [0, -180, 0],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute bottom-1/4 left-0 w-80 h-80 bg-gradient-to-tr from-[#00C8FF]/10 to-transparent rounded-full blur-3xl"
+        />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-5xl font-bold text-gray-900 mb-3">
+          <motion.h2
+            className="text-5xl md:text-6xl font-bold text-gray-900 mb-3"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             NEXUS
-          </h2>
-          <p className="text-2xl text-[#334EA6] font-semibold mb-8">
+          </motion.h2>
+          <motion.p
+            className="text-2xl text-[#334EA6] font-semibold mb-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
             Simplifying cross-border learning.
-          </p>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          </motion.p>
+          <motion.p
+            className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
             Juggling multiple portals and comparing courses manually is frustrating. NEXUS unifies courses, schedules, and notifications - making planning effortless.
-          </p>
+          </motion.p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative h-[500px] flex items-center justify-center"
-          >
+        <div className="grid grid-cols-1 gap-8 max-w-5xl mx-auto">
+          {features.map((feature, index) => (
             <motion.div
-              animate={{
-                scale: [1, 1.1, 1],
-              }}
+              key={feature.label}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut"
+                duration: 0.8,
+                delay: 0.6 + index * 0.2,
+                ease: "easeOut"
               }}
-              className="absolute w-72 h-72 bg-gradient-to-br from-[#334EA6]/20 to-[#00C8FF]/20 rounded-full blur-3xl"
-            />
-
-            <div className="relative z-10 w-full max-w-md">
+              className="relative"
+            >
               <motion.div
                 animate={{
-                  rotate: [0, 360],
+                  scale: activeFeature === index ? 1.02 : 1,
+                  y: activeFeature === index ? -4 : 0,
                 }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                className="absolute inset-0 flex items-center justify-center"
-              >
-                {[0, 1, 2].map((i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-48 h-48 border-2 border-[#334EA6]/30 rounded-full"
-                    style={{
-                      rotate: `${i * 120}deg`,
-                    }}
-                    animate={{
-                      scale: activeFeature === i ? 1.2 : 1,
-                      borderColor: activeFeature === i ? 'rgba(51, 78, 166, 0.6)' : 'rgba(51, 78, 166, 0.3)',
-                    }}
-                    transition={{ duration: 0.5 }}
-                  />
-                ))}
-              </motion.div>
-
-              <motion.div
-                animate={{
-                  scale: [1, 1.05, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-                className="relative z-20 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl p-12 border border-[#334EA6]/20"
-              >
-                <GraduationCap size={80} className="text-[#334EA6] mb-4" />
-                <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">
-                  NEXUS
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-6"
-          >
-            {features.map((feature, index) => (
-              <motion.div
-                key={feature.label}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.6 + index * 0.15,
-                }}
-                className="relative"
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="relative group"
               >
                 <motion.div
+                  className="absolute inset-0 rounded-3xl bg-gradient-to-r from-[#334EA6] to-[#00C8FF] opacity-0 blur-xl"
                   animate={{
-                    scale: activeFeature === index ? 1.02 : 1,
-                    backgroundColor: activeFeature === index ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0.8)',
+                    opacity: activeFeature === index ? 0.2 : 0,
                   }}
-                  transition={{ duration: 0.3 }}
-                  className="relative p-6 rounded-2xl border border-gray-200 shadow-md overflow-hidden"
-                >
+                  transition={{ duration: 0.4 }}
+                />
+
+                <div className="relative bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-gray-200 shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden">
                   <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-[#334EA6]/5 to-[#00C8FF]/5"
                     animate={{
-                      opacity: activeFeature === index ? 0.1 : 0,
+                      opacity: activeFeature === index ? 1 : 0,
                     }}
-                    transition={{ duration: 0.3 }}
-                    className="absolute inset-0 bg-gradient-to-br from-[#334EA6] to-[#00C8FF]"
+                    transition={{ duration: 0.4 }}
                   />
 
-                  <div className="relative z-10 flex items-start gap-4">
-                    <motion.div
-                      animate={{
-                        scale: activeFeature === index ? 1.1 : 1,
-                      }}
-                      transition={{ duration: 0.3 }}
-                      className="flex-shrink-0 p-3 rounded-xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF]"
-                    >
-                      <feature.Icon size={28} className="text-white" />
-                    </motion.div>
+                  <div className="relative p-8 md:p-10">
+                    <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+                      <motion.div
+                        animate={{
+                          scale: activeFeature === index ? 1.1 : 1,
+                          rotate: activeFeature === index ? [0, -5, 5, 0] : 0,
+                        }}
+                        transition={{
+                          scale: { duration: 0.4 },
+                          rotate: { duration: 0.6, repeat: activeFeature === index ? Infinity : 0, repeatDelay: 2 }
+                        }}
+                        className="flex-shrink-0"
+                      >
+                        <div className="relative">
+                          <motion.div
+                            className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#334EA6] to-[#00C8FF]"
+                            animate={{
+                              opacity: activeFeature === index ? 0.2 : 0,
+                              scale: activeFeature === index ? 1.3 : 1,
+                            }}
+                            transition={{ duration: 0.4 }}
+                          />
+                          <div className="relative p-5 rounded-2xl bg-gradient-to-br from-[#334EA6] to-[#00C8FF] shadow-lg">
+                            <feature.Icon size={40} className="text-white" strokeWidth={1.5} />
+                          </div>
+                        </div>
+                      </motion.div>
 
-                    <div className="flex-1">
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">
-                        {feature.label}
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed">
-                        {feature.description}
-                      </p>
+                      <div className="flex-1">
+                        <motion.h3
+                          className="text-2xl md:text-3xl font-bold text-gray-900 mb-3"
+                          animate={{
+                            color: activeFeature === index ? '#334EA6' : '#111827',
+                          }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          {feature.label}
+                        </motion.h3>
+                        <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                          {feature.description}
+                        </p>
+                      </div>
+
+                      <motion.div
+                        className="hidden md:block"
+                        animate={{
+                          opacity: activeFeature === index ? 1 : 0.3,
+                          scale: activeFeature === index ? 1 : 0.8,
+                        }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <div className="w-16 h-16 rounded-full border-4 border-[#334EA6] flex items-center justify-center">
+                          <motion.div
+                            className="text-2xl font-bold text-[#334EA6]"
+                            animate={{
+                              scale: activeFeature === index ? [1, 1.2, 1] : 1,
+                            }}
+                            transition={{
+                              duration: 0.6,
+                              repeat: activeFeature === index ? Infinity : 0,
+                              repeatDelay: 1
+                            }}
+                          >
+                            {index + 1}
+                          </motion.div>
+                        </div>
+                      </motion.div>
                     </div>
-                  </div>
 
-                  {activeFeature === index && (
                     <motion.div
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 3, ease: "linear" }}
                       className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] origin-left"
+                      initial={{ scaleX: 0 }}
+                      animate={{
+                        scaleX: activeFeature === index ? 1 : 0,
+                      }}
+                      transition={{ duration: 4, ease: "linear" }}
                     />
-                  )}
-                </motion.div>
+                  </div>
+                </div>
               </motion.div>
-            ))}
-          </motion.div>
+            </motion.div>
+          ))}
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 1 }}
+          transition={{ duration: 0.8, delay: 1.4 }}
           className="text-center mt-16"
         >
-          <button className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-semibold text-lg hover:shadow-2xl transform hover:scale-105 transition-all">
+          <motion.button
+            className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-semibold text-lg shadow-xl hover:shadow-2xl transition-all"
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0 25px 50px -12px rgba(51, 78, 166, 0.35)"
+            }}
+            whileTap={{ scale: 0.98 }}
+          >
             Explore NEXUS
-            <ArrowRight size={20} />
-          </button>
+            <motion.div
+              animate={{
+                x: [0, 5, 0]
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              <ArrowRight size={22} />
+            </motion.div>
+          </motion.button>
         </motion.div>
       </div>
     </section>
