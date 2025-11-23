@@ -3,7 +3,6 @@ import { HeroSection } from './components/HeroSection';
 import { GoalSection } from './components/GoalSection';
 import { VisionSection } from './components/VisionSection';
 import { PhilosophySection } from './components/PhilosophySection';
-import { NaxusSection } from './components/NaxusSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { BlogSection } from './components/BlogSection';
@@ -20,7 +19,6 @@ function App() {
       <GoalSection translations={t} />
       <VisionSection translations={t} />
       <PhilosophySection translations={t} />
-      <NaxusSection translations={t} />
       <AboutSection translations={t} />
       <ContactSection translations={t} />
       <BlogSection translations={t} />

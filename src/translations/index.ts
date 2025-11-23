@@ -31,12 +31,6 @@ export const translations = {
       description: 'Every Navian, every creator in our team, embodies the balance between tradition and transformation. Guided by Dharma, Karma, and Vidya. We carry our values forward as we explore new frontiers of technology, AI, and digital ecosystems.',
       closing: 'For us, progress means evolution with empathy, and innovation with intention.'
     },
-    naxus: {
-      title: 'Introducing Naxus',
-      subtitle: 'The unified academic dashboard for the Across Alliance.',
-      description: 'Students today struggle with scattered university portals, missed deadlines, and inconsistent cross-border information. Naxus solves this bigger problem by bringing everything together in one intelligent, unified interface that works seamlessly for students, teachers, and academic staff.',
-      cta: 'Explore Naxus'
-    },
     about: {
       title: 'Our Co-Founders',
       subtitle: 'The Minds Behind Navance',
