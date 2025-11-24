@@ -1,6 +1,6 @@
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { NaxusSection } from './components/NaxusSection';
+import { AcrossSection } from './components/AcrossSection';
 import { GoalSection } from './components/GoalSection';
 import { VisionSection } from './components/VisionSection';
 import { PhilosophySection } from './components/PhilosophySection';
@@ -17,7 +17,7 @@ function App() {
     <div className="min-h-screen bg-white">
       <Navbar translations={t} />
       <HeroSection translations={t} />
-      <NaxusSection />
+      <AcrossSection />
       <GoalSection translations={t} />
       <VisionSection translations={t} />
       <PhilosophySection translations={t} />
