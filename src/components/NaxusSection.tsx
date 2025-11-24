@@ -74,7 +74,7 @@ export const NaxusSection = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-6xl md:text-7xl font-bold text-white mb-6"
             >
-              NEXUS
+              ACROSS
             </motion.h2>
 
             <motion.p
@@ -111,7 +111,7 @@ export const NaxusSection = () => {
                   whileHover={{ x: '100%' }}
                   transition={{ duration: 0.6 }}
                 ></motion.div>
-                <span className="relative">Discover NEXUS</span>
+                <span className="relative">Discover ACROSS</span>
                 <motion.div
                   className="relative"
                   animate={{ x: [0, 5, 0] }}
