@@ -160,7 +160,7 @@ export const NaxusSection = () => {
                         transformStyle: 'preserve-3d'
                       }}
                     >
-                      <div className="w-full h-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-2xl shadow-2xl border border-white/10 backdrop-blur-sm flex items-center justify-center">
+                      <div className="w-full h-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-full shadow-2xl border border-white/10 backdrop-blur-sm flex items-center justify-center">
                         <svg className="w-32 h-32 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                           <rect x="2" y="3" width="20" height="18" rx="2" />
                           <path d="M2 9h20" />
@@ -177,7 +177,7 @@ export const NaxusSection = () => {
                         transformStyle: 'preserve-3d'
                       }}
                     >
-                      <div className="w-full h-full bg-gradient-to-br from-[#00C8FF] to-[#334EA6] rounded-2xl shadow-2xl border border-white/10 backdrop-blur-sm flex items-center justify-center">
+                      <div className="w-full h-full bg-gradient-to-br from-[#00C8FF] to-[#334EA6] rounded-full shadow-2xl border border-white/10 backdrop-blur-sm flex items-center justify-center">
                         <svg className="w-32 h-32 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                           <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                           <path d="M6 12v5c3 3 9 3 12 0v-5" />
@@ -192,7 +192,7 @@ export const NaxusSection = () => {
                         transformStyle: 'preserve-3d'
                       }}
                     >
-                      <div className="w-full h-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-2xl shadow-2xl border border-white/10 backdrop-blur-sm flex items-center justify-center">
+                      <div className="w-full h-full bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-full shadow-2xl border border-white/10 backdrop-blur-sm flex items-center justify-center">
                         <svg className="w-32 h-32 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                           <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                           <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
@@ -207,7 +207,7 @@ export const NaxusSection = () => {
                         transformStyle: 'preserve-3d'
                       }}
                     >
-                      <div className="w-full h-full bg-gradient-to-br from-[#00C8FF] to-[#334EA6] rounded-2xl shadow-2xl border border-white/10 backdrop-blur-sm flex items-center justify-center">
+                      <div className="w-full h-full bg-gradient-to-br from-[#00C8FF] to-[#334EA6] rounded-full shadow-2xl border border-white/10 backdrop-blur-sm flex items-center justify-center">
                         <svg className="w-32 h-32 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                           <circle cx="12" cy="12" r="10" />
                           <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
@@ -232,7 +232,13 @@ export const NaxusSection = () => {
                 </div>
               </motion.div>
 
-              {[...Array(8)].map((_, i) => (
+              {[
+                { top: '15%', left: '25%' },
+                { top: '70%', left: '15%' },
+                { top: '20%', left: '75%' },
+                { top: '85%', left: '65%' },
+                { top: '45%', left: '85%' },
+              ].map((pos, i) => (
                 <motion.div
                   key={i}
                   initial={{ scale: 0, opacity: 0 }}
@@ -253,8 +259,8 @@ export const NaxusSection = () => {
                   }}
                   className="absolute"
                   style={{
-                    top: `${30 + Math.sin(i * Math.PI / 4) * 35}%`,
-                    left: `${50 + Math.cos(i * Math.PI / 4) * 45}%`,
+                    top: pos.top,
+                    left: pos.left,
                   }}
                 >
                   <div className="w-3 h-3 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-full shadow-lg"></div>
