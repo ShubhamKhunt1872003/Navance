@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export const NaxusSection = () => {
   const ref = useRef(null);
@@ -135,119 +135,175 @@ export const NaxusSection = () => {
           >
             <div className="relative aspect-square">
               <motion.div
-                animate={{
-                  rotate: 360,
-                }}
-                transition={{
-                  duration: 40,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                className="absolute inset-0"
-              >
-                <div className="absolute inset-0 rounded-full border-2 border-[#334EA6]/30"></div>
-                <motion.div
-                  animate={{
-                    scale: [1, 1.05, 1],
-                    opacity: [0.5, 1, 0.5],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                  className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-[#334EA6] rounded-full shadow-lg shadow-[#334EA6]/50"
-                ></motion.div>
-              </motion.div>
-
-              <motion.div
-                animate={{
-                  rotate: -360,
-                }}
-                transition={{
-                  duration: 30,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                className="absolute inset-8"
-              >
-                <div className="absolute inset-0 rounded-full border-2 border-[#00C8FF]/30"></div>
-                <motion.div
-                  animate={{
-                    scale: [1, 1.1, 1],
-                    opacity: [0.5, 1, 0.5],
-                  }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 0.5
-                  }}
-                  className="absolute bottom-0 right-1/2 translate-x-1/2 translate-y-1/2 w-6 h-6 bg-[#00C8FF] rounded-full shadow-lg shadow-[#00C8FF]/50"
-                ></motion.div>
-              </motion.div>
-
-              <motion.div
-                animate={{
-                  rotate: 360,
-                }}
-                transition={{
-                  duration: 50,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                className="absolute inset-16"
-              >
-                <div className="absolute inset-0 rounded-full border-2 border-[#334EA6]/20"></div>
-                <motion.div
-                  animate={{
-                    scale: [1, 1.15, 1],
-                    opacity: [0.4, 1, 0.4],
-                  }}
-                  transition={{
-                    duration: 3.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1
-                  }}
-                  className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 w-5 h-5 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] rounded-full shadow-lg"
-                ></motion.div>
-              </motion.div>
-
-              <motion.div
                 initial={{ scale: 0, opacity: 0 }}
                 animate={isInView ? { scale: 1, opacity: 1 } : {}}
-                transition={{ duration: 0.8, delay: 0.5 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
                 className="absolute inset-0 flex items-center justify-center"
               >
-                <div className="relative">
+                <div className="relative w-full h-full flex items-center justify-center">
                   <motion.div
                     animate={{
-                      scale: [1, 1.1, 1],
-                      rotate: [0, 180, 360],
+                      y: [0, -15, 0],
                     }}
                     transition={{
-                      duration: 6,
+                      duration: 4,
                       repeat: Infinity,
                       ease: "easeInOut"
                     }}
-                    className="w-32 h-32 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-3xl flex items-center justify-center shadow-2xl"
+                    className="relative"
                   >
-                    <Sparkles className="text-white" size={48} />
+                    <div className="w-48 h-48 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-2xl flex items-center justify-center shadow-2xl relative overflow-hidden">
+                      <div className="absolute inset-0 bg-white/5"></div>
+
+                      <svg className="w-32 h-32 text-white relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M3 8h18" />
+                        <path d="M8 4v4" />
+                        <path d="M16 4v4" />
+                        <path d="M7 12h3" strokeLinecap="round" />
+                        <path d="M7 15h5" strokeLinecap="round" />
+                        <path d="M14 12h3" strokeLinecap="round" />
+                        <path d="M14 15h3" strokeLinecap="round" />
+                      </svg>
+
+                      <motion.div
+                        animate={{
+                          opacity: [0.1, 0.3, 0.1],
+                        }}
+                        transition={{
+                          duration: 3,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                        className="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"
+                      ></motion.div>
+                    </div>
+
+                    <motion.div
+                      animate={{
+                        opacity: [0.3, 0.6, 0.3],
+                        scale: [0.9, 1.1, 0.9],
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                      className="absolute inset-0 bg-gradient-to-br from-[#334EA6]/40 to-[#00C8FF]/40 rounded-2xl blur-2xl -z-10"
+                    ></motion.div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={isInView ? { scale: 1, opacity: 1 } : {}}
+                    transition={{ duration: 0.6, delay: 0.8 }}
+                    className="absolute -top-8 -right-8"
+                  >
+                    <motion.div
+                      animate={{
+                        y: [0, 10, 0],
+                        rotate: [0, 5, 0],
+                      }}
+                      transition={{
+                        duration: 3.5,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                      className="w-20 h-20 bg-gradient-to-br from-[#00C8FF] to-[#334EA6] rounded-xl flex items-center justify-center shadow-xl"
+                    >
+                      <svg className="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                      </svg>
+                    </motion.div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={isInView ? { scale: 1, opacity: 1 } : {}}
+                    transition={{ duration: 0.6, delay: 1 }}
+                    className="absolute -bottom-6 -left-6"
+                  >
+                    <motion.div
+                      animate={{
+                        y: [0, -10, 0],
+                        rotate: [0, -5, 0],
+                      }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: 0.5
+                      }}
+                      className="w-24 h-24 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-xl flex items-center justify-center shadow-xl"
+                    >
+                      <svg className="w-14 h-14 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                      </svg>
+                    </motion.div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={isInView ? { scale: 1, opacity: 1 } : {}}
+                    transition={{ duration: 0.6, delay: 1.2 }}
+                    className="absolute top-1/3 -left-12"
+                  >
+                    <motion.div
+                      animate={{
+                        x: [0, 5, 0],
+                        y: [0, -5, 0],
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: 1
+                      }}
+                      className="w-16 h-16 bg-gradient-to-br from-[#00C8FF] to-[#334EA6] rounded-lg flex items-center justify-center shadow-xl"
+                    >
+                      <svg className="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                        <path d="M2 12h20" />
+                      </svg>
+                    </motion.div>
                   </motion.div>
 
                   <motion.div
                     animate={{
-                      opacity: [0.5, 1, 0.5],
-                      scale: [0.8, 1.2, 0.8],
+                      rotate: [0, 360],
                     }}
                     transition={{
-                      duration: 3,
+                      duration: 60,
                       repeat: Infinity,
-                      ease: "easeInOut"
+                      ease: "linear"
                     }}
-                    className="absolute inset-0 bg-gradient-to-br from-[#334EA6]/30 to-[#00C8FF]/30 rounded-3xl blur-xl"
-                  ></motion.div>
+                    className="absolute inset-0 opacity-20"
+                  >
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute w-2 h-2 bg-[#00C8FF] rounded-full"
+                        style={{
+                          top: '50%',
+                          left: '50%',
+                          transformOrigin: '0 0',
+                          transform: `rotate(${i * 60}deg) translateX(${120 + i * 10}px)`,
+                        }}
+                        animate={{
+                          scale: [1, 1.5, 1],
+                          opacity: [0.3, 0.8, 0.3],
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          delay: i * 0.3,
+                        }}
+                      />
+                    ))}
+                  </motion.div>
                 </div>
               </motion.div>
 
@@ -261,7 +317,7 @@ export const NaxusSection = () => {
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="absolute -bottom-8 -left-8 w-40 h-40 bg-gradient-to-br from-[#334EA6]/30 to-[#00C8FF]/30 rounded-full blur-3xl"
+                className="absolute -bottom-12 -left-12 w-48 h-48 bg-gradient-to-br from-[#334EA6]/30 to-[#00C8FF]/30 rounded-full blur-3xl"
               ></motion.div>
               <motion.div
                 animate={{
@@ -273,7 +329,7 @@ export const NaxusSection = () => {
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="absolute -top-8 -right-8 w-40 h-40 bg-gradient-to-br from-[#00C8FF]/30 to-[#334EA6]/30 rounded-full blur-3xl"
+                className="absolute -top-12 -right-12 w-48 h-48 bg-gradient-to-br from-[#00C8FF]/30 to-[#334EA6]/30 rounded-full blur-3xl"
               ></motion.div>
             </div>
           </motion.div>
