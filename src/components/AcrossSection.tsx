@@ -3,7 +3,11 @@ import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 
-export const AcrossSection = () => {
+interface AcrossSectionProps {
+  onDiscoverClick?: () => void;
+}
+
+export const AcrossSection = ({ onDiscoverClick }: AcrossSectionProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -101,6 +105,7 @@ export const AcrossSection = () => {
               transition={{ duration: 0.6, delay: 0.6 }}
             >
               <motion.button
+                onClick={onDiscoverClick}
                 className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-bold text-xl shadow-2xl relative overflow-hidden group"
                 whileHover={{ scale: 1.08, y: -3 }}
                 whileTap={{ scale: 0.95 }}

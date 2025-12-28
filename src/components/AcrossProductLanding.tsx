@@ -1,0 +1,338 @@
+import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { ArrowRight, X } from 'lucide-react';
+
+interface AcrossProductLandingProps {
+  onClose: () => void;
+}
+
+export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => {
+  const problemRef = useRef(null);
+  const solutionRef = useRef(null);
+  const previewRef = useRef(null);
+
+  const problemInView = useInView(problemRef, { once: true, margin: "-100px" });
+  const solutionInView = useInView(solutionRef, { once: true, margin: "-100px" });
+  const previewInView = useInView(previewRef, { once: true, margin: "-100px" });
+
+  return (
+    <div className="min-h-screen bg-white overflow-hidden">
+      <button
+        onClick={onClose}
+        className="fixed top-6 right-6 z-50 p-2 hover:bg-gray-100 rounded-full transition-colors"
+      >
+        <X size={24} className="text-gray-700" />
+      </button>
+
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-slate-900 to-gray-900 pt-20 pb-20">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(51,78,166,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(51,78,166,0.05)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
+        </div>
+
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{
+              opacity: [0.3, 0.6, 0.3],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px]"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-[#334EA6]/20 via-[#00C8FF]/20 to-[#334EA6]/20 rounded-full blur-3xl"></div>
+          </motion.div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            className="mb-6"
+          >
+            <span className="inline-block px-4 py-2 bg-gradient-to-r from-[#334EA6]/20 to-[#00C8FF]/20 rounded-full text-[#00C8FF] font-semibold text-sm border border-[#00C8FF]/30">
+              Welcome to Explore Across
+            </span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-6xl md:text-8xl font-bold text-white mb-6 leading-tight"
+          >
+            One Login. <span className="bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">Every University</span>. Endless Opportunities.
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed"
+          >
+            Explore Across connects students, professors, and admins across European universities through a single smart dashboard.
+          </motion.p>
+
+          <motion.button
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-bold text-xl shadow-2xl relative overflow-hidden group hover:scale-105 transition-transform"
+            whileHover={{ scale: 1.05 }}
+          >
+            <motion.div
+              className="absolute inset-0 bg-white/20"
+              initial={{ x: '-100%' }}
+              whileHover={{ x: '100%' }}
+              transition={{ duration: 0.6 }}
+            ></motion.div>
+            <span className="relative">Get Early Access</span>
+            <ArrowRight size={24} className="relative" />
+          </motion.button>
+        </div>
+      </section>
+
+      <section ref={problemRef} className="relative py-32 bg-white overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-50 to-white"></div>
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={problemInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+              The Challenge: <span className="text-[#334EA6]">Too Many Portals, Too Much Friction</span>
+            </h2>
+            <p className="text-xl text-gray-600 leading-relaxed">
+              Meet Sara — a student studying courses in Italy, Germany, and Slovenia.
+              <br />
+              <span className="font-semibold">To access them, she has to log in to multiple portals, manage different profiles, and switch between disconnected systems.</span>
+              <br />
+              It's confusing, time-consuming, and inefficient.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={problemInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="grid md:grid-cols-3 gap-8"
+          >
+            {[
+              { icon: '🔐', label: 'Multiple Logins', desc: 'Different credentials for each university' },
+              { icon: '🔄', label: 'Context Switching', desc: 'Jump between disconnected portals' },
+              { icon: '⏱️', label: 'Time Wasted', desc: 'Hours lost navigating various systems' },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={problemInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
+                className="p-8 bg-gradient-to-br from-red-50 to-red-100/50 rounded-2xl border border-red-200/50"
+              >
+                <div className="text-5xl mb-4">{item.icon}</div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{item.label}</h3>
+                <p className="text-gray-700">{item.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <section ref={solutionRef} className="relative py-32 bg-gradient-to-br from-gray-900 via-slate-900 to-gray-900 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(51,78,166,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(51,78,166,0.03)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
+        </div>
+
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{
+              opacity: [0.3, 0.5, 0.3],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="absolute bottom-0 right-0 w-[500px] h-[500px]"
+          >
+            <div className="absolute inset-0 bg-gradient-to-tl from-[#00C8FF]/20 to-transparent rounded-full blur-3xl"></div>
+          </motion.div>
+        </div>
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={solutionInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
+              Our Solution: <span className="bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">One Dashboard for All</span>
+            </h2>
+            <p className="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+              Explore Across brings every university profile, course, and role into one clean dashboard.
+              <br />
+              <span className="font-semibold">From student to professor to admin — everything is unified, secure, and effortless.</span>
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={solutionInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="grid md:grid-cols-3 gap-8 mb-12"
+          >
+            {[
+              { icon: '✓', label: 'One Login', desc: 'Single credential for all universities', color: 'from-green-500/20 to-emerald-500/20' },
+              { icon: '🎯', label: 'Unified Dashboard', desc: 'All courses and roles in one place', color: 'from-blue-500/20 to-cyan-500/20' },
+              { icon: '🔒', label: 'Bank-Level Security', desc: 'Your data is protected with enterprise standards', color: 'from-purple-500/20 to-pink-500/20' },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={solutionInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
+                className={`p-8 bg-gradient-to-br ${item.color} rounded-2xl border border-white/10 backdrop-blur-sm`}
+              >
+                <div className="text-5xl mb-4">{item.icon}</div>
+                <h3 className="text-xl font-bold text-white mb-2">{item.label}</h3>
+                <p className="text-gray-300">{item.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={solutionInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-center"
+          >
+            <button className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-bold text-lg shadow-2xl hover:scale-105 transition-transform group">
+              <span>Explore the Product</span>
+              <motion.div
+                animate={{ x: [0, 5, 0] }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <ArrowRight size={20} />
+              </motion.div>
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
+      <section ref={previewRef} className="relative py-32 bg-white overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-50 to-white"></div>
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={previewInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+              Experience the <span className="text-[#334EA6]">Explore Across</span> Dashboard
+            </h2>
+            <p className="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
+              Here's a sneak peek of how simplicity meets power.
+              <br />
+              A single view to manage courses, roles, and data across universities.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={previewInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="relative"
+          >
+            <div className="aspect-video rounded-3xl overflow-hidden border border-gray-200 shadow-2xl bg-gradient-to-br from-gray-900 to-slate-900">
+              <div className="w-full h-full flex items-center justify-center">
+                <div className="text-center">
+                  <motion.div
+                    animate={{
+                      y: [0, -10, 0],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                    className="mb-8"
+                  >
+                    <div className="w-24 h-24 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-full mx-auto flex items-center justify-center shadow-2xl">
+                      <svg className="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                      </svg>
+                    </div>
+                  </motion.div>
+                  <p className="text-white text-2xl font-bold mb-2">Dashboard Preview</p>
+                  <p className="text-gray-400">Coming Soon</p>
+                </div>
+              </div>
+            </div>
+
+            <motion.div
+              animate={{
+                y: [0, 10, 0],
+                x: [0, -5, 0],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute -bottom-16 -left-16 w-48 h-48 bg-gradient-to-br from-[#334EA6]/30 to-[#00C8FF]/30 rounded-full blur-3xl"
+            ></motion.div>
+            <motion.div
+              animate={{
+                y: [0, -10, 0],
+                x: [0, 5, 0],
+              }}
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute -top-16 -right-16 w-48 h-48 bg-gradient-to-br from-[#00C8FF]/30 to-[#334EA6]/30 rounded-full blur-3xl"
+            ></motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      <footer className="relative bg-gray-900 text-white py-16 border-t border-gray-800">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 mb-12">
+            <div>
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-4">Explore Across</h3>
+              <p className="text-gray-400">
+                Empowering seamless education across Europe.
+              </p>
+            </div>
+            <div className="flex justify-end gap-8">
+              <a href="#" className="text-gray-400 hover:text-[#00C8FF] transition-colors font-semibold">About</a>
+              <a href="#" className="text-gray-400 hover:text-[#00C8FF] transition-colors font-semibold">Contact</a>
+              <a href="#" className="text-gray-400 hover:text-[#00C8FF] transition-colors font-semibold">Privacy</a>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+            <p>© 2024 Explore Across. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
