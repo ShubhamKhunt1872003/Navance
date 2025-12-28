@@ -107,40 +107,66 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             className="text-center mb-16"
           >
             <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-              The Challenge: <span className="text-[#334EA6]">Too Many Portals, Too Much Friction</span>
+              The Challenge: <span className="text-[#334EA6]">Education Across Borders, Disconnected by Systems</span>
             </h2>
-            <p className="text-xl text-gray-600 leading-relaxed">
-              Meet Sara — a student studying courses in Italy, Germany, and Slovenia.
-              <br />
-              <span className="font-semibold">To access them, she has to log in to multiple portals, manage different profiles, and switch between disconnected systems.</span>
-              <br />
-              It's confusing, time-consuming, and inefficient.
-            </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={problemInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="grid md:grid-cols-3 gap-8"
+            initial={{ opacity: 0, y: 30 }}
+            animate={problemInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="mb-16"
           >
-            {[
-              { icon: '🔐', label: 'Multiple Logins', desc: 'Different credentials for each university' },
-              { icon: '🔄', label: 'Context Switching', desc: 'Jump between disconnected portals' },
-              { icon: '⏱️', label: 'Time Wasted', desc: 'Hours lost navigating various systems' },
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={problemInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
-                className="p-8 bg-gradient-to-br from-red-50 to-red-100/50 rounded-2xl border border-red-200/50"
-              >
-                <div className="text-5xl mb-4">{item.icon}</div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{item.label}</h3>
-                <p className="text-gray-700">{item.desc}</p>
-              </motion.div>
-            ))}
+            <p className="text-xl text-gray-700 leading-relaxed mb-8 max-w-3xl mx-auto">
+              In Europe's interconnected university network, every role faces digital friction:
+            </p>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {[
+                {
+                  icon: '👩‍🎓',
+                  name: 'Sara',
+                  role: 'Student',
+                  challenge: 'Juggles multiple portals just to access her courses across Italy, Germany, and Slovenia.'
+                },
+                {
+                  icon: '👨‍🏫',
+                  name: 'Dr. Müller',
+                  role: 'Professor',
+                  challenge: 'Teaches in two universities, managing different credentials and tools for each class.'
+                },
+                {
+                  icon: '🎓',
+                  name: 'Elena',
+                  role: 'PhD Scholar & Lecturer',
+                  challenge: 'Switches daily between student and staff profiles — each with separate permissions and access.'
+                },
+              ].map((persona, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={problemInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
+                  className="p-8 bg-gradient-to-br from-red-50 to-red-100/50 rounded-2xl border border-red-200/50"
+                >
+                  <div className="text-6xl mb-3">{persona.icon}</div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-1">{persona.name}</h3>
+                  <p className="text-sm text-[#334EA6] font-semibold mb-4">{persona.role}</p>
+                  <p className="text-gray-700 leading-relaxed">{persona.challenge}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={problemInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-center"
+          >
+            <p className="text-xl font-semibold text-gray-900">
+              The result? <span className="text-red-600">Lost time, scattered data, and frustration across every layer of academia.</span>
+            </p>
           </motion.div>
         </div>
       </section>
@@ -175,38 +201,43 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             className="text-center mb-16"
           >
             <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-              Our Solution: <span className="bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">One Dashboard for All</span>
+              The Solution: <span className="bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">One Dashboard for Every Role</span>
             </h2>
             <p className="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
-              Explore Across brings every university profile, course, and role into one clean dashboard.
+              Explore Across unifies academic identities into one secure, smart dashboard.
               <br />
-              <span className="font-semibold">From student to professor to admin — everything is unified, secure, and effortless.</span>
+              <span className="font-semibold">Students, professors, and hybrid users can seamlessly switch roles, manage courses, and collaborate across universities — all from a single login.</span>
             </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={solutionInView ? { opacity: 1, scale: 1 } : {}}
+            initial={{ opacity: 0, y: 30 }}
+            animate={solutionInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="grid md:grid-cols-3 gap-8 mb-12"
+            className="mb-12"
           >
-            {[
-              { icon: '✓', label: 'One Login', desc: 'Single credential for all universities', color: 'from-green-500/20 to-emerald-500/20' },
-              { icon: '🎯', label: 'Unified Dashboard', desc: 'All courses and roles in one place', color: 'from-blue-500/20 to-cyan-500/20' },
-              { icon: '🔒', label: 'Bank-Level Security', desc: 'Your data is protected with enterprise standards', color: 'from-purple-500/20 to-pink-500/20' },
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={solutionInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
-                className={`p-8 bg-gradient-to-br ${item.color} rounded-2xl border border-white/10 backdrop-blur-sm`}
-              >
-                <div className="text-5xl mb-4">{item.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-2">{item.label}</h3>
-                <p className="text-gray-300">{item.desc}</p>
-              </motion.div>
-            ))}
+            <h3 className="text-2xl font-bold text-white text-center mb-10">Feature Highlights:</h3>
+            <div className="grid md:grid-cols-5 gap-6">
+              {[
+                { icon: '🌍', label: 'Unified Access', desc: 'All universities at your fingertips' },
+                { icon: '🔄', label: 'Role Switching', desc: 'Seamless transitions between student, teacher, admin' },
+                { icon: '📊', label: 'Centralized Data', desc: 'Academic & administrative info in one place' },
+                { icon: '🔐', label: 'GDPR Compliant', desc: 'Enterprise-grade security & privacy' },
+                { icon: '🧠', label: 'Smart Integrations', desc: 'Works with existing university systems' },
+              ].map((feature, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={solutionInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: 0.3 + i * 0.08 }}
+                  className="p-6 bg-gradient-to-br from-white/10 to-white/5 rounded-xl border border-white/20 backdrop-blur-sm text-center hover:border-[#00C8FF]/50 transition-colors"
+                >
+                  <div className="text-4xl mb-3">{feature.icon}</div>
+                  <h4 className="text-lg font-bold text-white mb-2">{feature.label}</h4>
+                  <p className="text-gray-300 text-sm">{feature.desc}</p>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div
