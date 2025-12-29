@@ -55,7 +55,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             className="mb-6"
           >
             <span className="inline-block px-4 py-2 bg-gradient-to-r from-[#334EA6]/20 to-[#00C8FF]/20 rounded-full text-[#00C8FF] font-semibold text-sm border border-[#00C8FF]/30">
-              Welcome to Explore Across
+              Welcome to Navance Across
             </span>
           </motion.div>
 
@@ -74,7 +74,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             transition={{ duration: 0.8, delay: 0.3 }}
             className="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed"
           >
-            Explore Across connects students, professors, and admins across European universities through a single smart dashboard.
+            Navance Across connects students, professors, and admins across European universities through a single smart dashboard.
           </motion.p>
 
           <motion.button
@@ -83,6 +83,10 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             transition={{ duration: 0.8, delay: 0.4 }}
             className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-[#334EA6] to-[#00C8FF] text-white rounded-full font-bold text-xl shadow-2xl relative overflow-hidden group hover:scale-105 transition-transform"
             whileHover={{ scale: 1.05 }}
+            onClick={() => {
+              const previewSection = document.querySelector('[data-preview-section]');
+              previewSection?.scrollIntoView({ behavior: 'smooth' });
+            }}
           >
             <motion.div
               className="absolute inset-0 bg-white/20"
@@ -90,7 +94,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
               whileHover={{ x: '100%' }}
               transition={{ duration: 0.6 }}
             ></motion.div>
-            <span className="relative">Get Early Access</span>
+            <span className="relative">Experience the Dashboard</span>
             <ArrowRight size={24} className="relative" />
           </motion.button>
         </div>
@@ -137,7 +141,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
                 },
                 {
                   icon: '🎓',
-                  name: 'Elena',
+                  name: 'Alex',
                   role: 'PhD Scholar & Lecturer',
                   challenge: 'Switches daily between student and staff profiles — each with separate permissions and access.'
                 },
@@ -147,7 +151,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
                   initial={{ opacity: 0, y: 20 }}
                   animate={problemInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
-                  className="p-8 bg-gradient-to-br from-red-50 to-red-100/50 rounded-2xl border border-red-200/50"
+                  className="p-8 bg-gradient-to-br from-blue-50 to-cyan-50/50 rounded-2xl border border-blue-200/50"
                 >
                   <div className="text-6xl mb-3">{persona.icon}</div>
                   <h3 className="text-xl font-bold text-gray-900 mb-1">{persona.name}</h3>
@@ -204,7 +208,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
               The Solution: <span className="bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">One Dashboard for Every Role</span>
             </h2>
             <p className="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
-              Explore Across unifies academic identities into one secure, smart dashboard.
+              Navance Across unifies academic identities into one secure, smart dashboard.
               <br />
               <span className="font-semibold">Students, professors, and hybrid users can seamlessly switch roles, manage courses, and collaborate across universities — all from a single login.</span>
             </p>
@@ -217,13 +221,12 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             className="mb-12"
           >
             <h3 className="text-2xl font-bold text-white text-center mb-10">Feature Highlights:</h3>
-            <div className="grid md:grid-cols-5 gap-6">
+            <div className="grid md:grid-cols-4 gap-6">
               {[
                 { icon: '🌍', label: 'Unified Access', desc: 'All universities at your fingertips' },
+                { icon: '🧠', label: 'AI Integrations', desc: 'Suggests the best-fit courses across universities and compares options using academic relevance, availability, and user preferences.' },
                 { icon: '🔄', label: 'Role Switching', desc: 'Seamless transitions between student, teacher, admin' },
                 { icon: '📊', label: 'Centralized Data', desc: 'Academic & administrative info in one place' },
-                { icon: '🔐', label: 'GDPR Compliant', desc: 'Enterprise-grade security & privacy' },
-                { icon: '🧠', label: 'Smart Integrations', desc: 'Works with existing university systems' },
               ].map((feature, i) => (
                 <motion.div
                   key={i}
@@ -263,7 +266,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
         </div>
       </section>
 
-      <section ref={previewRef} className="relative py-32 bg-white overflow-hidden">
+      <section ref={previewRef} className="relative py-32 bg-white overflow-hidden" data-preview-section>
         <div className="absolute inset-0 bg-gradient-to-b from-gray-50 to-white"></div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-6">
@@ -274,7 +277,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             className="text-center mb-16"
           >
             <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-              Experience the <span className="text-[#334EA6]">Explore Across</span> Dashboard
+              Experience the <span className="text-[#334EA6]">Navance Across</span> Dashboard
             </h2>
             <p className="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
               Here's a sneak peek of how simplicity meets power.
@@ -348,7 +351,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 mb-12">
             <div>
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-4">Explore Across</h3>
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent mb-4">Navance Across</h3>
               <p className="text-gray-400">
                 Empowering seamless education across Europe.
               </p>
@@ -360,7 +363,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             </div>
           </div>
           <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
-            <p>© 2024 Explore Across. All rights reserved.</p>
+            <p>© 2024 Navance Across. All rights reserved.</p>
           </div>
         </div>
       </footer>
