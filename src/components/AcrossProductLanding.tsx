@@ -23,9 +23,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
       <header className="fixed top-0 left-0 right-0 z-40 bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#334EA6] to-[#00C8FF] rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">N</span>
-            </div>
+            <img src="/assets/navance.png" alt="Navance Logo" className="h-10 w-10 object-contain" />
             <div className="flex flex-col">
               <span className="text-sm font-bold bg-gradient-to-r from-[#334EA6] to-[#00C8FF] bg-clip-text text-transparent">
                 Navance Across
