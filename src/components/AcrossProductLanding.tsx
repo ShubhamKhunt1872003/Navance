@@ -240,7 +240,7 @@ export const AcrossProductLanding = ({ onClose }: AcrossProductLandingProps) => 
             <h3 className="text-2xl font-bold text-white text-center mb-10">Feature Highlights:</h3>
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { icon: '🌍', label: 'Unified Access', desc: 'All universities at your fingertips' },
+                { icon: '🌍', label: 'Unified Access', desc: 'Manage all your profiles, courses, and academic tools in a single interface' },
                 { icon: '🧠', label: 'AI Integrations', desc: 'Suggests the best-fit courses across universities and compares options using academic relevance, availability, and user preferences.' },
                 { icon: '🔄', label: 'Role Switching', desc: 'Seamless transitions between student, teacher, admin' },
                 { icon: '📊', label: 'Centralized Data', desc: 'Academic & administrative info in one place' },
