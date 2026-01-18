@@ -76,10 +76,18 @@ export const AcrossSection = ({ onDiscoverClick }: AcrossSectionProps) => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-6xl md:text-7xl font-bold text-white mb-6"
+              className="text-6xl md:text-7xl font-bold text-white mb-2"
             >
               ACROSS
             </motion.h2>
+            <motion.h3
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="text-3xl md:text-4xl font-bold text-[#00C8FF] mb-6"
+            >
+              ECAMPUS
+            </motion.h3>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
